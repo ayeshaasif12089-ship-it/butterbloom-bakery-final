@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - ButterBloom Bakery</title>
+    <link rel="stylesheet" href="contact.css">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #fff8f0; 
+            color: #3e2723; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        .hero { 
+            text-align: center; 
+            padding: 60px 20px; 
+        }
+
+        .hero-content h1 { 
+            font-size: 2.5em; 
+            color: #6d4c41; 
+            margin-bottom: 10px; 
+        }
+
+        .hero-content p { 
+            font-size: 1.2em; 
+            margin-bottom: 20px; 
+        }
+
+        #order-summary { 
+            margin: 30px auto 0; 
+            text-align: left; 
+            max-width: 600px; 
+            width: 100%; 
+            background: #f5f0e6;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        #order-summary h2 { 
+            color: #6d4c41; 
+            margin-bottom: 10px; 
+        }
+
+        #order-summary table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 10px; 
+        }
+
+        #order-summary th, #order-summary td { 
+            padding: 10px; 
+            text-align: center; 
+            border: 1px solid #d7ccc8; 
+        }
+
+        #order-summary th { 
+            background: #d7ccc8; 
+        }
+
+        #order-total { 
+            margin-top: 10px; 
+            color: #6d4c41; 
+            font-size: 1.3em; 
+            text-align: right; 
+        }
+
+        .cta-button { 
+            display: block; 
+            background: #6d4c41;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin: 30px auto 0; 
+            width: max-content; 
+            text-align: center; 
+        }
+
+        .cta-button:hover { 
+            background: #5d4037; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <!-- copy your navbar here -->
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Thank You for Your Order! 🎉</h1>
+            <p>We appreciate your purchase. Here's your order summary:</p>
+
+            <!-- ORDER SUMMARY -->
+            <div id="order-summary">
+                <h2>Order Summary</h2>
+                <p id="order-id"></p>
+                <p id="order-date"></p>
+                <table id="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <h3 id="order-total"></h3>
+            </div>
+
+            <a href="index.html" class="cta-button">Back to Home</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <!-- optional footer -->
+    </footer>
+
+<script>
+    // Reset cart badge
+    localStorage.removeItem("cartCount");
+    const badge = document.getElementById("cart-count");
+    if (badge) {
+        badge.textContent = "0";
+        badge.style.display = "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get("order_id");
+        if (!orderId) return;
+
+        const tbody = document.querySelector("#summary-table tbody");
+        let total = 0;
+
+        // Fetch the order invoice
+        fetch(`orders/${orderId}.csv`)
+            .then(res => {
+                if (!res.ok) throw new Error("Invoice not found");
+                return res.text();
+            })
+            .then(text => {
+                const lines = text.trim().split("\n");
+                lines.shift(); // remove headers ["Item","Quantity","UnitPrice","Subtotal"]
+                
+                if (lines.length === 0) {
+                    tbody.innerHTML = "<tr><td colspan='4'>No items found in this order.</td></tr>";
+                    return;
+                }
+
+                lines.forEach(line => {
+                    line = line.trim();
+                    if (!line) return;                    // skip empty lines
+
+                    const values = line.split(",");
+                    if (values.length < 4) return;        // skip malformed rows
+                    if (!values[0].trim()) return;        // skip rows with empty item name
+
+                    const item = values[0].trim();
+                    const qty = parseInt(values[1]) || 0;
+                    const price = parseFloat(values[2]) || 0;
+                    const subtotal = parseFloat(values[3]) || 0;
+
+                    if (qty === 0) return;                 // skip rows with quantity 0
+
+                    total += subtotal;
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${item}</td>
+                        <td>${qty}</td>
+                        <td>Rs ${price.toLocaleString(undefined, {minimumFractionDigits:2})}</td>
+                        <td>Rs ${subtotal.toLocaleString(undefined, {minimumFractionDigits:2})}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById("order-id").textContent = "Order ID: " + orderId;
+
+                // Fetch order date from main orders.csv
+                fetch("orders.csv")
+                    .then(res => res.text())
+                    .then(data => {
+                        const lines = data.trim().split("\n");
+                        lines.shift(); // remove headers
+                        const orderLine = lines.find(l => l.startsWith(orderId));
+                        if (orderLine) {
+                            const orderData = orderLine.split(",");
+                            const date = orderData[1];
+                            const time = orderData[2];
+                            document.getElementById("order-date").textContent = "Date & Time: " + date + " " + time;
+                        } else {
+                            document.getElementById("order-date").textContent = "Date & Time: Unknown";
+                        }
+                    });
+
+                document.getElementById("order-total").textContent = "Total: Rs " + total.toLocaleString(undefined, {minimumFractionDigits:2});
+            })
+            .catch(err => {
+                console.error(err);
+                tbody.innerHTML = "<tr><td colspan='4'>Order details not found.</td></tr>";
+                document.getElementById("order-id").textContent = "Order ID: " + orderId;
+                document.getElementById("order-date").textContent = "Date & Time: Unknown";
+                document.getElementById("order-total").textContent = "Total: Rs 0.00";
+            });
+    });
+</script>
+
+</body>
+</html>

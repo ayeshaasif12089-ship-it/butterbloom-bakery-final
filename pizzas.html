@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ButterBloom Bakery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="pizza.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+<div id="cart-message" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #6d4c41;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 9999;
+">
+    Item added to cart!
+</div>
+
+    <!-- NAVBAR WITH DROPDOWN -->
+    <nav class="navbar">
+        <!-- CHANGE THIS LINE: -->
+<div class="logo">
+    <img src="butter_bloom.png" alt="ButterBloom" height="60">
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+<div class="search-box">
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Search..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="dropdown-content">
+                <div class="dropdown-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="deals.html">Deals</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Login</a>
+                    <a href="review.html">Reviews</a>
+                </div>
+                <div class="dropdown-section">
+                    <h4>Categories</h4>
+                    <a href="cakes.html">Cakes</a>
+                    <a href="breads.html">Breads</a>
+                    <a href="pastries.html">Pastries</a>
+                    <a href="cupcakes.html">Cupcakes</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="sundaes.html">Sundaes</a>
+                    <a href="croissants.html">Croissants</a>
+                    <a href="pizzas.html">Pizzas</a>
+                    <a href="special.html">Special Items</a>
+                    <a href="muffins.html">Muffins</a>
+                    <a href="drinks.html">Drinks</a>
+                    <a href="sandwiches.html">Sandwiches</a>
+                    <a href="pies.html">Pies</a>
+                    <a href="vegan.html">Vegan Food</a>
+                    <a href="proteinbars.html">Protein Bars</a>
+                    <a href="seasonal.html">Seasonal Items</a>
+
+
+                </div>
+            </div>
+        </div>
+<a href="/cart.html" class="cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</a>
+
+
+    </nav>
+    <section class="pizza-hero">
+        <h1>Delicious Pizzas</h1>
+        <p>Choose your size, toppings, and extras!</p>
+    </section>
+<!-- CATEGORY FILTER BUTTONS -->
+    <div class="gallery-filter">
+    <a class="filter-btn" href="menu.html">All</a>
+    <a class="filter-btn" href="cakes.html">Cakes</a>
+    <a class="filter-btn" href="breads.html">Breads</a>
+    <a class="filter-btn" href="pastries.html">Pastries</a>
+    <a class="filter-btn" href="cupcakes.html">Cupcakes</a>
+    <a class="filter-btn" href="cookies.html">Cookies</a>
+    <a class="filter-btn" href="sundaes.html">Sundaes</a>
+    <a class="filter-btn" href="croissants.html">Croissants</a>
+    <a class="filter-btn active" href="pizzas.html">Pizzas</a>
+    <a class="filter-btn" href="special.html">Special Items</a>
+    <a class="filter-btn" href="muffins.html">Muffins</a>
+    <a class="filter-btn" href="drinks.html">Drinks</a>
+    <a class="filter-btn" href="sandwiches.html">Sandwiches</a>
+    <a class="filter-btn" href="pies.html">Pies</a>
+    <a class="filter-btn" href="vegan.html">Vegan Food</a>
+    <a class="filter-btn" href="proteinbars.html">Protein Bars</a>
+    <a class="filter-btn" href="seasonal.html">Seasonal Items</a>
+</div>
+    <!-- VEG PIZZAS -->
+    <section class="pizza-category">
+        <h2>Veg Pizzas</h2>
+        <div class="pizza-list">
+
+            <!-- Pizza 1 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://plus.unsplash.com/premium_photo-1673439304183-8840bd0dc1bf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cGl6emF8ZW58MHx8MHx8fDA%3D" alt="Margherita Pizza">
+                <h3>Margherita</h3>
+                <input type="hidden" name="item" value="Margherita Pizza">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+
+            <!-- Pizza 2 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://plus.unsplash.com/premium_photo-1661762555601-47d088a26b50?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cGl6emF8ZW58MHx8MHx8fDA%3D" alt="Farmhouse Pizza">
+                <h3>Farmhouse</h3>
+                <input type="hidden" name="item" value="Farmhouse">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+
+            <!-- Pizza 3 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cGl6emF8ZW58MHx8MHx8fDA%3D" alt="Veggie Delight Pizza">
+                <h3>Veggie Delight</h3>
+                <input type="hidden" name="item" value="Veggie Delight">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+
+            <!-- Pizza 4 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHBpenphfGVufDB8fDB8fHww" alt="Paneer Tikka Pizza">
+                <h3>Paneer Tikka</h3>
+                <input type="hidden" name="item" value="Paneer Tikka">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+            <!-- Pizza 5 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHBpenphfGVufDB8fDB8fHww" alt="Mexican Green Wave Pizza">
+                <h3>Mexican Green Wave</h3>
+                <input type="hidden" name="item" value="Mexican Green Wave">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+        </div>
+    </section>
+
+    <!-- NON-VEG PIZZAS -->
+    <section class="pizza-category">
+        <h2>Non-Veg Pizzas</h2>
+        <div class="pizza-list">
+
+            <!-- Pizza 6 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://plus.unsplash.com/premium_photo-1733259709671-9dbf22bf02cc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fHBpenphfGVufDB8fDB8fHww" alt="Pepperoni Pizza">
+                <h3>Pepperoni</h3>
+                <input type="hidden" name="item" value="Pepperoni">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+            <!-- Pizza 7 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cGl6emF8ZW58MHx8MHx8fDA%3D" alt="Chicken Fiesta Pizza">
+                <h3>Chicken Fiesta</h3>
+                <input type="hidden" name="item" value="Chicken Fiesta">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+            <!-- Pizza 8 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1655673654158-9f7285b7d1ea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzZ8fHBpenphfGVufDB8fDB8fHww" alt="Non-Veg Supreme Pizza">
+                <h3>Non-Veg Supreme</h3>
+                <input type="hidden" name="item" value="Non-Veg Supreme">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+
+            <!-- Pizza 9 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzJ8fHBpenphfGVufDB8fDB8fHww" alt="BBQ Chicken Pizza">
+                <h3>BBQ Chicken</h3>
+                <input type="hidden" name="item" value="BBQ Chicken">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+                
+                
+
+            <!-- Pizza 10 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1593246049226-ded77bf90326?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjN8fHBpenphfGVufDB8fDB8fHww" alt="Meat Lovers Pizza">
+                <h3>Meat Lovers</h3>
+                <input type="hidden" name="item" value="Meat Lovers">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+                
+
+        </div>
+    </section>
+
+    <!-- SPECIAL PIZZAS -->
+    <section class="pizza-category">
+        <h2>Special Pizzas</h2>
+        <div class="pizza-list">
+
+            <!-- Pizza 11 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1520201163981-8cc95007dd2a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDd8fHBpenphfGVufDB8fDB8fHww" alt="Cheese Burst Pizza">
+                <h3>Cheese Burst</h3>
+                <input type="hidden" name="item" value="Cheese Burst">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+
+            <!-- Pizza 12 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1692737580547-b45bb4a02356?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDh8fHBpenphfGVufDB8fDB8fHww" alt="Mexican Wave Pizza">
+                <h3>Mexican Wave</h3>
+                <input type="hidden" name="item" value="Mexican Wave">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+
+            <!-- Pizza 13 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1573821663912-569905455b1c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTB8fHBpenphfGVufDB8fDB8fHww" alt="Truffle Magic Pizza">
+                <h3>Truffle Magic</h3>
+                <input type="hidden" name="item" value="Truffle Magic">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+
+            <!-- Pizza 14 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://plus.unsplash.com/premium_photo-1733306588881-0411931d4fed?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTd8fHBpenphfGVufDB8fDB8fHww" alt="Italian Delight Pizza">
+                <h3>Italian Delight</h3>
+                <input type="hidden" name="item" value="Italian Delight">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+
+            <!-- Pizza 15 -->
+            <div class="pizza-item">
+                <form method="POST" action="/add_to_cart">
+                <img src="https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjB8fHBpenphfGVufDB8fDB8fHww" alt="Deluxe Special Pizza">
+                <h3>Deluxe Special</h3>
+                <input type="hidden" name="item" value="Deluxe Special">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+                
+        </div>
+        <!-- CHEESY LOVERS -->
+    <!-- CHEESY LOVERS -->
+<section class="pizza-category">
+    <h2>Cheesy Lovers</h2>
+    <div class="pizza-list">
+
+        <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzF8fHBpenphfGVufDB8fDB8fHww" alt="Cheese Burst Pizza">
+            <h3>Cheese Burst</h3>
+            <input type="hidden" name="item" value="Cheese Burst">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+
+        <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1618213837799-25d5552820d3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Njd8fHBpenphfGVufDB8fDB8fHww" alt="Cheese Lovers Pizza">
+            <h3>Cheesy fight</h3>
+            <input type="hidden" name="item" value="Cheesy fight">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+         <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1700760934249-93efbb574d23?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODN8fHBpenphfGVufDB8fDB8fHww" alt="Cheese Lovers Pizza">
+            <h3>Cheese Bite</h3>
+            <input type="hidden" name="item" value="Cheese Bite">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+         <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1566843972142-a7fcb70de55a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTJ8fHBpenphfGVufDB8fDB8fHww" alt="Cheese Lovers Pizza">
+            <h3>Supreme Cheese</h3>
+            <input type="hidden" name="item" value="Supreme Cheese">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+         <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1609159085964-e47ec0804449?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTA3fHxwaXp6YXxlbnwwfHwwfHx8MA%3D%3D" alt="Cheese Lovers Pizza">
+            <h3>Cheese Site</h3>
+            <input type="hidden" name="item" value="Cheese Site">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+
+        <!-- Add more pizza-item divs here, with size18, size19... -->
+
+    </div>
+</section>
+
+
+<!-- EXOTIC -->
+    <h2>Exotic</h2>
+    <div class="pizza-list">
+         <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTV8fHBpenphfGVufDB8fDB8fHww" alt="Cheese Burst Pizza">
+            <h3>Mockba Pizza</h3>
+            <input type="hidden" name="item" value="Mockba Pizza">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+         <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1716237389458-be18cf75fafe?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTAyfHxwaXp6YXxlbnwwfHwwfHx8MA%3D%3D" alt="Cheese Burst Pizza">
+            <h3>Middle Eastern Chicken Pizza</h3>
+            <input type="hidden" name="item" value="Middle Eastern Chicken Pizza">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+         <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1618213957768-7789409b9dd8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTE1fHxwaXp6YXxlbnwwfHwwfHx8MA%3D%3D" alt="Cheese Burst Pizza">
+            <h3>Tandoori Pizza</h3>
+            <input type="hidden" name="item" value="Tandoori Pizza">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+         <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1604382353954-7d61d1db1f9e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTE0fHxwaXp6YXxlbnwwfHwwfHx8MA%3D%3D" alt="Cheese Burst Pizza">
+            <h3>Zapiekanka</h3>
+            <input type="hidden" name="item" value="Zapiekanka">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+         <div class="pizza-item">
+            <form method="POST" action="/add_to_cart">
+            <img src="https://images.unsplash.com/photo-1621070766841-a7bf1ee96df0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTA4fHxwaXp6YXxlbnwwfHwwfHx8MA%3D%3D" alt="Cheese Burst Pizza">
+            <h3>Caprina Pizza</h3>
+            <input type="hidden" name="item" value="Caprina Pizza">
+
+        <!-- Size (ONLY ONE name!) -->
+        <div class="size-options">
+            <label>
+                <input type="radio" name="size" value="small" data-price="800">
+                Small (Rs 800)
+            </label>
+            <label>
+                <input type="radio" name="size" value="medium" data-price="1200" checked>
+                Medium (Rs 1200)
+            </label>
+            <label>
+                <input type="radio" name="size" value="large" data-price="1600">
+                Large (Rs 1600)
+            </label>
+        </div>
+
+        <!-- Toppings -->
+        <div class="toppings">
+            <label>
+                <input type="checkbox" name="toppings" value="extra_cheese">
+                Extra Cheese (+Rs 150)
+            </label>
+            <label>
+                <input type="checkbox" name="toppings" value="olives">
+                Olives (+Rs 100)
+            </label>
+        </div>
+        <!-- Quantity -->
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="add-cart">Add to Cart</button>
+    </form>
+</div>
+            
+    </div>
+    </section>
+  <script src="cart.js"></script>
+</body>
+</html>

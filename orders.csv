@@ -1,0 +1,20 @@
+OrderID,Date,Time,CustomerName,Phone,Email,PaymentMethod,ItemName,Quantity,UnitPrice,Subtotal,Total
+ORD3062,2026-01-21,12:42:33,Ayesha ,03234545603,ayeshaasif5420@gmail.com,Easypaisa,Chocolate Cake,2,2200.0,4400.0,6150.0
+ORD4659,2026-01-21,12:53:42,Ayesha ,03234545603,ayeshaasif5420@gmail.com,Easypaisa,Chocolate Fudge Cake,1,2800,2800,3990
+ORD4659,2026-01-21,12:53:42,Ayesha ,03234545603,ayeshaasif5420@gmail.com,Easypaisa,Oatmeal Cookie,2,120,240,3990
+ORD4659,2026-01-21,12:53:42,Ayesha ,03234545603,ayeshaasif5420@gmail.com,Easypaisa,"Margherita Pizza (small, Extra Cheese)",1,950,950,3990
+ORD9770,2026-01-21,13:28:52,Ayesha ,03234545603,ayeshaasif5420@gmail.com,Card,Mango Cake,1,2200.0,2200.0,7010.0
+
+ORD4128,2026-01-22,00:22:59,Ayesha ,03234545603,ayeshaasif5420@gmail.com,Cash on Delivery,Chocolate Fudge Cake,1,2800,2800,2800
+ORD3483,2026-01-25,00:23:57,ayesha,03234545603,ayeshaasif5420@gmail.com,Cash on Delivery,Chocolate Fudge Cake,1,2800,2800,6000
+ORD3483,2026-01-25,00:23:57,ayesha,03234545603,ayeshaasif5420@gmail.com,Cash on Delivery,Red Velvet Cake,1,3200,3200,6000
+ORD3549,2026-01-25,01:22:58,Ayesha,03234545603,ayeshaasif5420@gmail.com,Card,Danish Pastry,1,300,300,1080
+ORD3549,2026-01-25,01:22:58,Ayesha,03234545603,ayeshaasif5420@gmail.com,Card,Chocolate Cupcake,1,180,180,1080
+ORD3549,2026-01-25,01:22:58,Ayesha,03234545603,ayeshaasif5420@gmail.com,Card,Apple Pie,1,600,600,1080
+ORD5953,2026-01-28,09:31:16,ayes,03234545603,umamatariq23@gmail.com,Cash on Delivery,Baguette,1,350,350,350
+ORD5414,2026-01-28,09:33:50,Ayesha,03234545603,umamatariq23@gmail.com,Card,Chocolate Cake,1,2200,2200,2900
+ORD5414,2026-01-28,09:33:50,Ayesha,03234545603,umamatariq23@gmail.com,Card,Chocolate Chip Cookie,1,150,150,2900
+ORD5414,2026-01-28,09:33:50,Ayesha,03234545603,umamatariq23@gmail.com,Card,Almond Crunch,1,550,550,2900
+ORD5450,2026-01-28,09:48:57,Ayesha,03234545603,umamatariq23@gmail.com,Card,Black Forest Cake,1,2500,2500,3200
+ORD5450,2026-01-28,09:48:57,Ayesha,03234545603,umamatariq23@gmail.com,Card,Red Velvet Cupcake,1,200,200,3200
+ORD5450,2026-01-28,09:48:57,Ayesha,03234545603,umamatariq23@gmail.com,Card,Chocolate Peanut,1,500,500,3200

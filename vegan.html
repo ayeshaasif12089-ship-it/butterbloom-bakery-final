@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ButterBloom Bakery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="vegan.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div id="cart-message" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #6d4c41;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 9999;
+">
+    Item added to cart!
+</div>
+
+   
+    <nav class="navbar">
+       
+<div class="logo">
+    <img src="butter_bloom.png" alt="ButterBloom" height="60">
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+<div class="search-box">
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Search..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="dropdown-content">
+                <div class="dropdown-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="deals.html">Deals</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Login</a>
+                    <a href="review.html">Reviews</a>
+                </div>
+                <div class="dropdown-section">
+                    <h4>Categories</h4>
+                    <a href="cakes.html">Cakes</a>
+                    <a href="breads.html">Breads</a>
+                    <a href="pastries.html">Pastries</a>
+                    <a href="cupcakes.html">Cupcakes</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="sundaes.html">Sundaes</a>
+                    <a href="croissants.html">Croissants</a>
+                    <a href="pizzas.html">Pizzas</a>
+                    <a href="special.html">Special Items</a>
+                    <a href="muffins.html">Muffins</a>
+                    <a href="drinks.html">Drinks</a>
+                    <a href="sandwiches.html">Sandwiches</a>
+                    <a href="pies.html">Pies</a>
+                    <a href="vegan.html">Vegan Food</a>
+                    <a href="proteinbars.html">Protein Bars</a>
+                    <a href="seasonal.html">Seasonal Items</a>
+
+
+                </div>
+            </div>
+        </div>
+<a href="/cart.html" class="cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</a>
+
+    </nav>
+    <!-- CATEGORY 1 -->
+<section class="vegan-hero">
+    <h1>Our Vegan Food</h1>
+    <p>Indulgent  with love,  & happiness 🍨</p>
+</section>
+        <!-- CATEGORY FILTER BUTTONS -->
+    <div class="gallery-filter">
+    <a class="filter-btn" href="menu.html">All</a>
+    <a class="filter-btn" href="cakes.html">Cakes</a>
+    <a class="filter-btn" href="breads.html">Breads</a>
+    <a class="filter-btn" href="pastries.html">Pastries</a>
+    <a class="filter-btn" href="cupcakes.html">Cupcakes</a>
+    <a class="filter-btn" href="cookies.html">Cookies</a>
+    <a class="filter-btn" href="sundaes.html">Sundaes</a>
+    <a class="filter-btn" href="croissants.html">Croissants</a>
+    <a class="filter-btn" href="pizzas.html">Pizzas</a>
+    <a class="filter-btn" href="special.html">Special Items</a>
+    <a class="filter-btn" href="muffins.html">Muffins</a>
+    <a class="filter-btn" href="drinks.html">Drinks</a>
+    <a class="filter-btn" href="sandwiches.html">Sandwiches</a>
+    <a class="filter-btn" href="pies.html">Pies</a>
+    <a class="filter-btn active" href="vegan.html">Vegan Food</a>
+    <a class="filter-btn" href="proteinbars.html">Protein Bars</a>
+    <a class="filter-btn" href="seasonal.html">Seasonal Items</a>
+</div>
+<!-- CATEGORY 2 -->
+<section class="vegan-category">
+    <h2>Vegan Sandwiches & Wraps</h2>
+    <div class="vegan-grid">
+
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1534352211968-8d25dbe0e951?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzJ8fHZlZ2FuJTIwZm9vZHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>Avocado Toast</h3>
+            <p>Sourdough topped with smashed avocado & seeds</p>
+            <span class="price">Rs 700</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item" value="Avocado Toast">
+        <div class="qty-cart">
+            <label>Qty</label>
+            <input type="number" name="quantity" min="1" value="1">
+            <button type="submit">Add to Cart</button>
+        </div>
+    </form>
+</div>
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1484980972926-edee96e0960d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzh8fHZlZ2FuJTIwZm9vZHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>Veggie Vision</h3>
+            <p>Sourdough topped with smashed avocado & seeds</p>
+            <span class="price">Rs 1200</span>
+            <form method="POST" action="/add-to-cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="Avocado_Toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+    <button type="submit">Add to Cart</button>
+</div>
+    
+            </form>
+        </div>
+
+        <div class="vegan-card">
+            <img src="https://plus.unsplash.com/premium_photo-1664648005452-b4aa20da4895?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODl8fHZlZ2FuJTIwZm9vZHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>Chia Pudding</h3>
+            <p>Coconut milk with fresh berries</p>
+            <span class="price">Rs 750</span>
+            <form method="POST" action="/add-to-cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1654171569419-68baf12fc6cd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8b2F0JTIwbWVhbHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>Oatmeal Bowl</h3>
+            <p>Warm oats with nuts & fruits</p>
+            <span class="price">Rs 1100</span>
+            <form method="POST" action="/add-to-cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+            
+        </div>
+
+    </div>
+</section>
+
+<!-- CATEGORY 2 -->
+<section class="vegan-category">
+    <h2>Vegan Sandwiches & Wraps</h2>
+    <div class="vegan-grid">
+
+        <div class="vegan-card">
+            <img src="https://plus.unsplash.com/premium_photo-1712603518234-cda2ae02454e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dmVnYW4lMjBzYW5kd2ljaHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>Hummus Veggie Sandwich</h3>
+            <p>Loaded with fresh vegetables</p>
+            <span class="price">Rs 1200</span>
+            <form method="POST" action="/add-to-cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1592415499556-74fcb9f18667?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dmVnYW4lMjBzYW5kd2ljaHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>BBQ Sandwich</h3>
+            <p>Loaded with fresh vegetables</p>
+            <span class="price">Rs 1250</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1711488735431-ea32225d9790?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8dmVnYW4lMjBzYW5kd2ljaHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>Falafel Wrap</h3>
+            <p>Crispy falafel with tahini sauce</p>
+            <span class="price">Rs 1100</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="vegan-card">
+            <img src="https://plus.unsplash.com/premium_photo-1671559021919-19d9610c8cad?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmVnYW4lMjBzYW5kd2ljaHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>Chickpea Salad Wrap</h3>
+            <p>Protein-rich & refreshing</p>
+            <span class="price">Rs 1100</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- CATEGORY 3 -->
+<section class="vegan-category">
+    <h2>Vegan Bakery</h2>
+    <div class="vegan-grid">
+
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1635719920112-e242d3eaf945?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHZlZ2FuJTIwYnJlYWRzfGVufDB8fDB8fHww">
+            <h3>Vegan Banana Bread</h3>
+            <p>Moist & naturally sweet</p>
+            <span class="price">Rs 500</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1558679582-7fe9071024c9?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8dmVnYW4lMjBicmVhZHN8ZW58MHx8MHx8fDA%3D">
+            <h3>Vegan Garlic Bread</h3>
+            <p>Moist & naturally sweet</p>
+            <span class="price">Rs 350</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1673631518007-e08495fa5483?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dmVnYW4lMjBicmVhZHN8ZW58MHx8MHx8fDA%3D">
+            <h3>Cheese Bread</h3>
+            <p>Dairy-free dark chocolate</p>
+            <span class="price">Rs500</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1547983053-4d1cfab04a60?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjJ8fHZlZ2FuJTIwY29va2llfGVufDB8fDB8fHww">
+            <h3>Oat Cookies</h3>
+            <p>Crunchy & wholesome</p>
+            <span class="price">Rs 350</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- CATEGORY 4 -->
+<section class="vegan-category">
+    <h2>Vegan Desserts</h2>
+    <div class="vegan-grid">
+
+        <div class="vegan-card">
+            <img src="https://plus.unsplash.com/premium_photo-1715793630618-4480004a5bfd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjF8fHZlZ2FuJTIwZGVzc2VydHN8ZW58MHx8MHx8fDA%3D">
+            <h3>Vegan Brownie</h3>
+            <p>Rich cocoa indulgence</p>
+            <span class="price">Rs 550</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+        <div class="vegan-card">
+            <img src="https://plus.unsplash.com/premium_photo-1716647124133-69f724a2ca4d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fHZlZ2FuJTIwZGVzc2VydHN8ZW58MHx8MHx8fDA%3D">
+            <h3>Vegan Mocha  Brownie</h3>
+            <p>Rich mocha indulgence</p>
+            <span class="price">Rs 600</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1557568951-a691f75c810f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzR8fHZlZ2FuJTIwZGVzc2VydHN8ZW58MHx8MHx8fDA%3D">
+            <h3>Coconut Pudding</h3>
+            <p>Light & creamy dessert</p>
+            <span class="price">Rs 600</span>
+            <form method="POST" action="/add_to_cart" >
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+        <div class="vegan-card">
+            <img src="https://images.unsplash.com/photo-1673081849734-98f0969d436b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHZlZ2FuJTIwZGVzc2VydHN8ZW58MHx8MHx8fDA%3D">
+            <h3>Green Spinach Pasta</h3>
+            <p>Light & creamy pasta</p>
+            <span class="price">Rs 500</span>
+            <form method="POST" action="/add_to_cart">
+        <!-- Hidden field for unique item ID -->
+        <input type="hidden" name="item_id" value="avocado_toast">
+            <div class="qty-cart">
+    <label>Qty</label>
+    <input type="number" min="1" value="1">
+</div>
+            <button>Add to Cart</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+  <script src="cart.js"></script>

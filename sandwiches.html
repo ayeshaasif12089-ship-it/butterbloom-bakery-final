@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ButterBloom Bakery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="sandwich.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+<div id="cart-message" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #6d4c41;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 9999;
+">
+    Item added to cart!
+</div>
+
+    <!-- NAVBAR WITH DROPDOWN -->
+    <nav class="navbar">
+        <!-- CHANGE THIS LINE: -->
+<div class="logo">
+    <img src="butter_bloom.png" alt="ButterBloom" height="60">
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+<div class="search-box">
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Search..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="dropdown-content">
+                <div class="dropdown-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="deals.html">Deals</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Login</a>
+                    <a href="review.html">Reviews</a>
+                </div>
+                <div class="dropdown-section">
+                    <h4>Categories</h4>
+                    <a href="cakes.html">Cakes</a>
+                    <a href="breads.html">Breads</a>
+                    <a href="pastries.html">Pastries</a>
+                    <a href="cupcakes.html">Cupcakes</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="sundaes.html">Sundaes</a>
+                    <a href="croissants.html">Croissants</a>
+                    <a href="pizzas.html">Pizzas</a>
+                    <a href="special.html">Special Items</a>
+                    <a href="muffins.html">Muffins</a>
+                    <a href="drinks.html">Drinks</a>
+                    <a href="sandwiches.html">Sandwiches</a>
+                    <a href="pies.html">Pies</a>
+                    <a href="vegan.html">Vegan Food</a>
+                    <a href="proteinbars.html">Protein Bars</a>
+                    <a href="seasonal.html">Seasonal Items</a>
+
+
+                </div>
+            </div>
+        </div>
+<a href="/cart.html" class="cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</a>
+
+
+    </nav>
+    <section class="sandwich-hero">
+        <h1>Fresh Sandwiches</h1>
+        <p>Delicious and freshly made sandwiches for every taste!</p>
+    </section>
+<!-- CATEGORY FILTER BUTTONS -->
+    <div class="gallery-filter">
+    <a class="filter-btn" href="menu.html">All</a>
+    <a class="filter-btn" href="cakes.html">Cakes</a>
+    <a class="filter-btn" href="breads.html">Breads</a>
+    <a class="filter-btn" href="pastries.html">Pastries</a>
+    <a class="filter-btn" href="cupcakes.html">Cupcakes</a>
+    <a class="filter-btn" href="cookies.html">Cookies</a>
+    <a class="filter-btn" href="sundaes.html">Sundaes</a>
+    <a class="filter-btn" href="croissants.html">Croissants</a>
+    <a class="filter-btn" href="pizzas.html">Pizzas</a>
+    <a class="filter-btn" href="special.html">Special Items</a>
+    <a class="filter-btn" href="muffins.html">Muffins</a>
+    <a class="filter-btn" href="drinks.html">Drinks</a>
+    <a class="filter-btn active" href="sandwiches.html">Sandwiches</a>
+    <a class="filter-btn" href="pies.html">Pies</a>
+    <a class="filter-btn" href="vegan.html">Vegan Food</a>
+    <a class="filter-btn" href="proteinbars.html">Protein Bars</a>
+    <a class="filter-btn" href="seasonal.html">Seasonal Items</a>
+</div>
+<!-- ================= VEG SANDWICHES ================= -->
+<section class="sandwich-category">
+    <h2>Veg Sandwiches</h2>
+    <hr>
+    <div class="sandwich-list">
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1639667852145-466e29aa49fd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8c2FuZHdpY2hlc3xlbnwwfHwwfHx8MA%3D%3D" alt="Veggie Club">
+            <div class="sandwich-info">
+                <h3>Veggie Club</h3>
+                <p>Fresh vegetables, cheese, and sauces in soft bread.</p>
+                <div class="price">Rs 450</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                     <input type="hidden" name="item" value="Veggie Club">
+                     <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1621800043295-a73fe2f76e2c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Grilled Vegetable">
+            <div class="sandwich-info">
+                <h3>Grilled Vegetable</h3>
+                <p>Grilled veggies with pesto sauce in whole wheat bread.</p>
+                <div class="price">Rs 500</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                     <input type="hidden" name="item" value="Grilled Vegetable">
+                     <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://plus.unsplash.com/premium_photo-1738802844951-99e81bcfa7fe?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Cheese Delight">
+            <div class="sandwich-info">
+                <h3>Cheese Delight</h3>
+                <p>Cheese, lettuce, tomato, and mayo in toasted bread.</p>
+                <div class="price">Rs 500</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                     <input type="hidden" name="item" value="Cheese Delight">
+                     <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1642694358494-3d450f5ea978?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Paneer Tikka">
+            <div class="sandwich-info">
+                <h3>Paneer Tikka</h3>
+                <p>Marinated paneer, veggies, and sauces in soft bread.</p>
+                <div class="price">Rs 550</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="hidden" name="item" value="Paneer Tikka">
+                    <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= NON-VEG SANDWICHES ================= -->
+<section class="sandwich-category">
+    <h2>Non-Veg Sandwiches</h2>
+    <hr>
+    <div class="sandwich-list">
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1716535232833-a58b93c9b134?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Chicken Club">
+            <div class="sandwich-info">
+                <h3>Chicken double Club</h3>
+                <p>Grilled chicken, lettuce, tomato, and mayo on toasted bread.</p>
+                <div class="price">Rs 600</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                     <input type="hidden" name="item" value="Chicken double Club">
+                     <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://plus.unsplash.com/premium_photo-1669687759442-9e9f810f5c02?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Spicy Chicken">
+            <div class="sandwich-info">
+                <h3>Spicy Thai Chicken</h3>
+                <p>Juicy chicken with spicy mayo, lettuce, and fresh herbs.</p>
+                <div class="price">Rs 600</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                     <input type="hidden" name="item" value="Spicy Thai Chicken">
+                     <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://plus.unsplash.com/premium_photo-1701889905468-0fd0588ae58d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTd8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Avocado Bacon">
+            <div class="sandwich-info">
+                <h3>Avocado puree Bacon</h3>
+                <p>Fresh avocado, crispy bacon, tomato, and cheese on toasted bread.</p>
+                <div class="price">Rs 600</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="hidden" name="item" value="Avacado puree Bacon">
+                    <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://plus.unsplash.com/premium_photo-1738802844364-6948340400ba?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDV8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="BBQ Chicken">
+            <div class="sandwich-info">
+                <h3>BBQ Thai Chicken</h3>
+                <p>Grilled BBQ chicken with cheese and onions in ciabatta bread.</p>
+                <div class="price">Rs 650</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                   <input type="hidden" name="item" value="BBQ Thai Chicken">
+                   <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section class="sandwich-category">
+    <h2>Mighty Sandwiches</h2>
+    <hr>
+    <div class="sandwich-list">
+
+        <div class="sandwich-item">
+            <img src="https://plus.unsplash.com/premium_photo-1676553788831-0b404854c922?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDl8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Veggie Club">
+            <div class="sandwich-info">
+                <h3>Veggie Club</h3>
+                <p>Fresh vegetables, cheese, and sauces in soft bread.</p>
+                <div class="price">Rs 550</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="hidden" name="item" value="Veggie Club">
+                    <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1655195672061-90c23e3e8026?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDJ8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Grilled Vegetable">
+            <div class="sandwich-info">
+                <h3>Grilled Vegetable</h3>
+                <p>Grilled veggies with pesto sauce in whole wheat bread.</p>
+                <div class="price">Rs 650</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                     <input type="hidden" name="item" value="Grilled Vegetable">
+                     <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1641334398441-fb60923b86ca?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTl8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Cheese Delight">
+            <div class="sandwich-info">
+                <h3>Cheese Delight</h3>
+                <p>Cheese, lettuce, tomato, and mayo in toasted bread.</p>
+                <div class="price">Rs 650</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                  <input type="hidden" name="item" value="Chicken Delight">
+                  <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1700937314577-898450cafe35?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjJ8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Paneer Tikka">
+            <div class="sandwich-info">
+                <h3>Paneer Tikka</h3>
+                <p>Marinated paneer, veggies, and sauces in soft bread.</p>
+                <div class="price">Rs 650</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                     <input type="hidden" name="item" value="Paneer Tikka">
+                     <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= NON-VEG SANDWICHES ================= -->
+<section class="sandwich-category">
+    <h2>Chicken Sanwiches</h2>
+    <hr>
+    <div class="sandwich-list">
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1705131187470-9458824c0d79?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Njh8fHNhbmR3aWNoZXN8ZW58MHx8MHx8fDA%3D" alt="Chicken Club">
+            <div class="sandwich-info">
+                <h3>Chicken Club</h3>
+                <p>Grilled chicken, lettuce, tomato, and mayo on toasted bread.</p>
+                <div class="price">Rs 700</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="hidden" name="item" value="Chicken Sandwiches">
+                    <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://plus.unsplash.com/premium_photo-1740423571113-5c5de5158221?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTAyfHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Spicy Chicken">
+            <div class="sandwich-info">
+                <h3>Spicy Chicken</h3>
+                <p>Juicy chicken with spicy mayo, lettuce, and fresh herbs.</p>
+                <div class="price">Rs 750</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="hidden" name="item" value="Spicy Chicken">
+                    <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1711488735431-ea32225d9790?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTE1fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Avocado Bacon">
+            <div class="sandwich-info">
+                <h3>Avocado Bacon</h3>
+                <p>Fresh avocado, crispy bacon, tomato, and cheese on toasted bread.</p>
+                <div class="price">Rs 650</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="hidden" name="item" value="Avocado Bacon">
+                    <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1721035993986-2547b311f9df?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTI1fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="BBQ Chicken">
+            <div class="sandwich-info">
+                <h3>BBQ Chicken</h3>
+                <p>Grilled BBQ chicken with cheese and onions in ciabatta bread.</p>
+                <div class="price">Rs 700</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                 <input type="hidden" name="item" value="BBQ Chicken">
+                 <input type="number" value="1" min="1">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= EXOTIC SANDWICHES ================= -->
+<section class="sandwich-category">
+    <h2>Exotic Sandwiches</h2>
+    <hr>
+    <div class="sandwich-list">
+
+        <div class="sandwich-item">
+            <img src="https://plus.unsplash.com/premium_photo-1740080128304-e00f763dd5b1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTI4fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Mediterranean">
+            <div class="sandwich-info">
+                <h3>Mediterranean</h3>
+                <p>Feta cheese, olives, cucumber, and fresh vegetables on ciabatta bread.</p>
+                <div class="price">Rs 900</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <input type="hidden" name="item" value="Mediterranean">
+               <button type="submit">Add to Cart</button>
+               </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1709208702638-c0cb072a0142?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTM1fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Tuna Delight">
+            <div class="sandwich-info">
+                <h3>Tuna Delight</h3>
+                <p>Fresh tuna with lettuce, tomato, and creamy dressing in toasted bread.</p>
+                <div class="price">Rs 850</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                   <input type="hidden" name="item" value="Tuna Delight">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1764620977411-9f06b1425064?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTQ1fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Smoked Salmon">
+            <div class="sandwich-info">
+                <h3>Smoked Salmon</h3>
+                <p>Smoked salmon, cream cheese, cucumber, and arugula on rye bread.</p>
+                <div class="price">Rs 900</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <input type="hidden" name="item" value="Smoked Salmon">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1664455248800-31f7f0ce3134?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTQ4fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Chicken Pesto">
+            <div class="sandwich-info">
+                <h3>Chicken Pesto</h3>
+                <p>Grilled chicken, pesto sauce, tomato, and mozzarella on ciabatta.</p>
+                <div class="price">Rs 850</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <input type="hidden" name="item" value="Chicken Pesto">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= SPECIAL SANDWICHES ================= -->
+<section class="sandwich-category">
+    <h2>Special Sandwiches</h2>
+    <hr>
+    <div class="sandwich-list">
+
+        <div class="sandwich-item">
+            <img src="https://plus.unsplash.com/premium_photo-1738802845911-809a01acfa50?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTY2fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Chicken Bacon">
+            <div class="sandwich-info">
+                <h3>Chicken Bacon</h3>
+                <p>Crispy bacon, chicken, and lettuce in toasted sandwich bread.</p>
+                <div class="price">Rs 850</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+            
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                     <input type="hidden" name="item" value="Chicken Bacon">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1627309302198-09a50ae1b209?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTY3fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Deluxe Special">
+            <div class="sandwich-info">
+                <h3>Deluxe Special</h3>
+                <p>Combination of chicken, veggies, cheese, and sauces in a soft bun.</p>
+                <div class="price">Rs 1000</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+            <input type="hidden" name="sandwich_id" value="1">
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                     <input type="hidden" name="item" value="Deluxe Special">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1705131186344-beaed61d95b4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTUyfHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="BBQ Burger">
+            <div class="sandwich-info">
+                <h3>BBQ Burger</h3>
+                <p>Juicy BBQ patty with cheese, lettuce, and onion in a soft bun.</p>
+                <div class="price">Rs 900</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+                
+                <div class="quantity-cart">
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                     <input type="hidden" name="item" value="BBQ Burger">
+               <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="sandwich-item">
+            <img src="https://images.unsplash.com/photo-1667892960003-f3e6b7817129?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTY1fHxzYW5kd2ljaGVzfGVufDB8fDB8fHww" alt="Italian Special">
+            <div class="sandwich-info">
+                <h3>Italian Special</h3>
+                <p>Salami, mozzarella, tomato, and basil in fresh ciabatta bread.</p>
+                <div class="price">Rs 800</div>
+                <form method="POST" action="/add_to_cart">
+            <!-- Hidden input to identify sandwich -->
+                <div class="quantity-cart">
+                    
+                    <label>Qty:</label>
+                    
+                    <input type="number" name="quantity" value="1" min="1">
+                    <input type="hidden" name="item" value="Italian Special">
+                    <button type="submit">Add to Cart</button>
+                </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+  <script src="cart.js"></script>
+</body>
+</html>

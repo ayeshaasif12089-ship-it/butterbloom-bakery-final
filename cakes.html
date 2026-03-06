@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ButterBloom Bakery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="cakes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+
+
+<body>
+    <div id="cart-message" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #6d4c41;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 9999;
+">
+    Item added to cart!
+</div>
+
+
+    <!-- NAVBAR WITH DROPDOWN -->
+    <nav class="navbar">
+        <!-- CHANGE THIS LINE: -->
+<div class="logo">
+    <img src="butter_bloom.png" alt="ButterBloom" height="60">
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deal.html">Deals</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <div class="search-box">
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Search..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="dropdown-content">
+                <div class="dropdown-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="deals.html">Deals</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Login</a>
+                    <a href="review.html">Reviews</a>
+                </div>
+                <div class="dropdown-section">
+                    <h4>Categories</h4>
+                    <a href="cakes.html">Cakes</a>
+                    <a href="breads.html">Breads</a>
+                    <a href="pastries.html">Pastries</a>
+                    <a href="cupcakes.html">Cupcakes</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="sundaes.html">Sundaes</a>
+                    <a href="croissants.html">Croissants</a>
+                    <a href="pizzas.html">Pizzas</a>
+                    <a href="special.html">Special Items</a>
+                    <a href="muffins.html">Muffins</a>
+                    <a href="drinks.html">Drinks</a>
+                    <a href="sandwiches.html">Sandwiches</a>
+                    <a href="pies.html">Pies</a>
+                    <a href="vegan.html">Vegan Food</a>
+                    <a href="proteinbars.html">Protein Bars</a>
+                    <a href="seasonal.html">Seasonal Items</a>
+
+
+                </div>
+            </div>
+        </div>
+<a href="/cart.html" class="cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</a>
+
+
+
+    </nav>
+   <section class="category-hero cakes-hero">
+    <h1>Our Cakes Collection</h1>
+    <p>Handcrafted cakes baked fresh every day</p>
+</section>
+<!-- CATEGORY FILTER BUTTONS -->
+    <div class="gallery-filter">
+    <a class="filter-btn" href="menu.html">All</a>
+    <a class="filter-btn active" href="cakes.html">Cakes</a>
+    <a class="filter-btn" href="breads.html">Breads</a>
+    <a class="filter-btn" href="pastries.html">Pastries</a>
+    <a class="filter-btn" href="cupcakes.html">Cupcakes</a>
+    <a class="filter-btn" href="cookies.html">Cookies</a>
+    <a class="filter-btn" href="sundaes.html">Sundaes</a>
+    <a class="filter-btn" href="croissants.html">Croissants</a>
+    <a class="filter-btn" href="pizzas.html">Pizzas</a>
+    <a class="filter-btn" href="special.html">Special Items</a>
+    <a class="filter-btn" href="muffins.html">Muffins</a>
+    <a class="filter-btn" href="drinks.html">Drinks</a>
+    <a class="filter-btn" href="sandwiches.html">Sandwiches</a>
+    <a class="filter-btn" href="pies.html">Pies</a>
+    <a class="filter-btn" href="vegan.html">Vegan Food</a>
+    <a class="filter-btn" href="proteinbars.html">Protein Bars</a>
+    <a class="filter-btn" href="seasonal.html">Seasonal Items</a>
+</div>
+<div class="gallery">
+
+  <!-- Cake 1 -->
+  <div class="gallery-item">
+      <img src="https://plus.unsplash.com/premium_photo-1722686589246-f0969c3d72c4?w=600&auto=format&fit=crop&q=60" alt="Chocolate Cake">
+      <div class="cake-info">
+          <h3>Chocolate Cake</h3>
+          <span class="price">Rs. 2200</span>
+          <p>Rich chocolate flavor with creamy frosting.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="chocolate_qty">Qty:</label>
+              <input type="hidden" name="item" value="Chocolate Cake">
+              <input type="number" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 2 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&auto=format&fit=crop&q=60" alt="Chocolate Fudge Cake">
+      <div class="cake-info">
+          <h3>Chocolate Fudge Cake</h3>
+          <span class="price">Rs. 2800</span>
+          <p>Rich chocolate layers with smooth fudge icing.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="fudge_qty">Qty:</label>
+              <input type="hidden" name="item" value="Chocolate Fudge Cake">
+              <input type="number" id="fudge_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 3 -->
+  <div class="gallery-item">
+      <img src="https://plus.unsplash.com/premium_photo-1713920189815-876dbdf5f56e?w=600&auto=format&fit=crop&q=60" alt="Red Velvet Cake">
+      <div class="cake-info">
+          <h3>Red Velvet Cake</h3>
+          <span class="price">Rs. 3200</span>
+          <p>Soft red velvet cake with creamy cheese frosting.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="redvelvet_qty">Qty:</label>
+              <input type="hidden" name="item" value="Red Velvet Cake">
+              <input type="number" id="redvelvet_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 4 -->
+  <div class="gallery-item">
+      <img src="https://plus.unsplash.com/premium_photo-1672192166851-71d218e64544?w=600&auto=format&fit=crop&q=60" alt="Strawberry Delight Cake">
+      <div class="cake-info">
+          <h3>Strawberry Delight Cake</h3>
+          <span class="price">Rs. 2600</span>
+          <p>Fresh strawberries layered with whipped cream.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="strawberry_qty">Qty:</label>
+              <input type="hidden" name="item" value="Strawberry Delight Cake">
+              <input type="number" id="strawberry_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 5 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?w=600&auto=format&fit=crop&q=60" alt="Black Forest Cake">
+      <div class="cake-info">
+          <h3>Black Forest Cake</h3>
+          <span class="price">Rs. 2800</span>
+          <p>Chocolate sponge with cherry filling and cream.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="blackforest_qty">Qty:</label>
+              <input type="number" id="blackforest_qty" name="quantity" value="1" min="1">
+              <input type="hidden" name="item" value="Black Forest Cake">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 6 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1688458297155-228a3b1e5b49?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFuZ28lMjBjYWtlfGVufDB8fDB8fHww" alt="Mango Cake">
+      <div class="cake-info">
+          <h3>Mango Cake</h3>
+          <span class="price">Rs. 2500</span>
+          <p>Sweet mango layers with creamy frosting.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="mango_qty">Qty:</label>
+              <input type="hidden" name="item" value="Mango Cake">
+              <input type="number" id="mango_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 7 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1611497406092-4bc22c54b322?w=600&auto=format&fit=crop&q=60" alt="Coffee Mocha Cake">
+      <div class="cake-info">
+          <h3>Coffee Mocha Cake</h3>
+          <span class="price">Rs. 2900</span>
+          <p>Espresso-infused sponge with mocha frosting.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="coffeemocha_qty">Qty:</label>
+              <input type="hidden" name="item" value="Coffee Mocha Cake">
+              <input type="number" id="coffeemocha_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 8 -->
+  <div class="gallery-item">
+      <img src="https://plus.unsplash.com/premium_photo-1664392154731-9921da9c5b41?w=600&auto=format&fit=crop&q=60" alt="Pineapple Cream Cake">
+      <div class="cake-info">
+          <h3>Pineapple Cream Cake</h3>
+          <span class="price">Rs. 2400</span>
+          <p>Fresh pineapple slices with fluffy whipped cream.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="pineapple_qty">Qty:</label>
+              <input type="hidden" name="item" value="Pineapple Cake">
+              <input type="number" id="pineapple_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 9 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1574344069030-b2926f1b3d06?w=600&auto=format&fit=crop&q=60" alt="Honey Almond Cake">
+      <div class="cake-info">
+          <h3>Honey Almond Cake</h3>
+          <span class="price">Rs. 2700</span>
+          <p>Light honey sponge topped with roasted almonds.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="honeyalmond_qty">Qty:</label>
+              <input type="number" id="honeyalmond_qty" name="quantity" value="1" min="1">
+              <input type="hidden" name="item" value="Honey Almond Cake">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 10 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1702745100328-fe7a353d11e9?w=600&auto=format&fit=crop&q=60" alt="Orange Zest Cake">
+      <div class="cake-info">
+          <h3>Orange Zest Cake</h3>
+          <span class="price">Rs. 2300</span>
+          <p>Refreshing citrus flavor with orange glaze.</p>
+          <form action="/add_to_cart" method="post">
+            <input type="hidden" name="item" value="Orange Zest Cake">
+              <label for="orangezest_qty">Qty:</label>
+             
+              <input type="number" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 11 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1683989417038-2444068720da?w=600&auto=format&fit=crop&q=60" alt="Mango Bliss Cake">
+      <div class="cake-info">
+          <h3>Mango Bliss Cake</h3>
+          <span class="price">Rs. 2500</span>
+          <p>Seasonal mango layers with creamy frosting.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="mangobliss_qty">Qty:</label>
+              <input type="hidden" name="item" value="Mango Bliss Cake">
+              <input type="number" id="mangobliss_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 12 -->
+  <div class="gallery-item">
+      <img src="https://plus.unsplash.com/premium_photo-1664391718852-4631572e3fec?w=600&auto=format&fit=crop&q=60" alt="Three Milk Cake">
+      <div class="cake-info">
+          <h3>Three Milk Cake</h3>
+          <span class="price">Rs. 3100</span>
+          <p>Chocolate sponge, cherries, and whipped cream.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="threemilk_qty">Qty:</label>
+              <input type="hidden" name="item" value="Three Milk  Cake">
+              <input type="number" id="threemilk_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 13 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1626263468007-a9e0cf83f1ac?w=600&auto=format&fit=crop&q=60" alt="Oreo Crunch Cake">
+      <div class="cake-info">
+          <h3>Oreo Crunch Cake</h3>
+          <span class="price">Rs. 2900</span>
+          <p>Chocolate cake layered with crushed Oreo cream.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="oreo_qty">Qty:</label>
+              <input type="hidden" name="item" value="Oreo Crunch Cake">
+              <input type="number" id="oreo_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 14 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1622576890453-8e50b6f7d5b0?w=600&auto=format&fit=crop&q=60" alt="Rainbow Celebration Cake">
+      <div class="cake-info">
+          <h3>Rainbow Celebration Cake</h3>
+          <span class="price">Rs. 3400</span>
+          <p>Colorful layers perfect for birthdays.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="rainbow_qty">Qty:</label>
+              <input type="hidden" name="item" value="Rainbow Celebration Cake">
+              <input type="number" id="rainbow_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Cake 15 -->
+  <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1695182630220-e668db2fa3a3?w=600&auto=format&fit=crop&q=60" alt="Nutella Dream Cake">
+      <div class="cake-info">
+          <h3>Nutella Dream Cake</h3>
+          <span class="price">Rs. 3500</span>
+          <p>Soft chocolate cake layered with Nutella cream.</p>
+          <form action="/add_to_cart" method="post">
+              <label for="nutella_qty">Qty:</label>
+              <input type="hidden" name="item" value="Nutella Dream Cake">
+              <input type="number" id="nutella_qty" name="quantity" value="1" min="1">
+              <button type="submit">Add to Cart</button>
+          </form>
+      </div>
+  </div>
+
+</div>
+  <script src="cart.js"></script>

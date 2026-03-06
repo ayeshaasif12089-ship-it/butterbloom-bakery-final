@@ -1,0 +1,210 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', serif;
+}
+
+/* BACKGROUND */
+body {
+    min-height: 100vh;
+    background:
+    url("18704924_v1010-71c.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+}
+
+/* CONTAINER */
+.auth-container {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* CUPCAKES */
+.cupcake {
+    position: absolute;
+    width: 100px;
+    opacity: 0.9;
+    border-radius: 50px;
+}
+
+.top-left {
+    top: -40px;
+    left: -40px;
+}
+
+.bottom-right {
+    bottom: -40px;
+    right: -40px;
+}
+
+/* CARD */
+.auth-card {
+    background: rgba(248, 208, 217, 0.9);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(200, 162, 183, 0.15);
+}
+
+/* HEADINGS */
+.auth-card h2 {
+    font-size: 2rem;
+    color: #8b5e34;
+    margin-bottom: 5px;
+}
+
+.auth-card p {
+    color: #6b4a2d;
+    margin-bottom: 25px;
+}
+
+/* INPUTS */
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 30px;
+    border: 1px solid #d8a26a;
+    outline: none;
+    font-size: 1rem;
+}
+
+/* BUTTON */
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #d8a26a;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-card button:hover {
+    background: #b87b3f;
+}
+
+/* SWITCH TEXT */
+.switch {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.switch a {
+    color: #8b5e34;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ===================== Media Queries ===================== */
+
+/* Tablets (≤1024px) */
+@media screen and (max-width: 1024px) {
+    .auth-card {
+        width: 90%;
+        max-width: 400px;
+        padding: 35px 25px;
+    }
+
+    .auth-card h2 {
+        font-size: 1.8rem;
+    }
+
+    .auth-card p {
+        font-size: 0.95rem;
+    }
+
+    .auth-card input {
+        font-size: 0.95rem;
+        padding: 11px;
+    }
+
+    .auth-card button {
+        font-size: 1rem;
+        padding: 11px;
+    }
+
+    .cupcake {
+        width: 90px;
+    }
+}
+
+/* Mobile (≤768px) */
+@media screen and (max-width: 768px) {
+    .auth-card {
+        width: 85%;
+        padding: 30px 20px;
+    }
+
+    .auth-card h2 {
+        font-size: 1.6rem;
+    }
+
+    .auth-card p {
+        font-size: 0.9rem;
+    }
+
+    .auth-card input,
+    .auth-card button {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .cupcake {
+        width: 80px;
+    }
+
+    .top-left {
+        top: -30px;
+        left: -30px;
+    }
+
+    .bottom-right {
+        bottom: -30px;
+        right: -30px;
+    }
+}
+
+/* Small Mobile (≤480px) */
+@media screen and (max-width: 480px) {
+    .auth-card {
+        width: 90%;
+        padding: 25px 15px;
+    }
+
+    .auth-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .auth-card p {
+        font-size: 0.85rem;
+    }
+
+    .auth-card input,
+    .auth-card button {
+        font-size: 0.85rem;
+        padding: 9px;
+    }
+
+    .cupcake {
+        width: 70px;
+    }
+
+    .top-left {
+        top: -20px;
+        left: -20px;
+    }
+
+    .bottom-right {
+        bottom: -20px;
+        right: -20px;
+    }
+}

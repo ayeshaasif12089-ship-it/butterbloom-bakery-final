@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ButterBloom Bakery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="special.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div id="cart-message" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #6d4c41;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 9999;
+">
+    Item added to cart!
+</div>
+
+    <!-- NAVBAR WITH DROPDOWN -->
+    <nav class="navbar">
+        <!-- CHANGE THIS LINE: -->
+<div class="logo">
+    <img src="butter_bloom.png" alt="ButterBloom" height="60">
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+<div class="search-box">
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Search..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="dropdown-content">
+                <div class="dropdown-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="deals.html">Deals</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Login</a>
+                    <a href="review.html">Reviews</a>
+                </div>
+                <div class="dropdown-section">
+                    <h4>Categories</h4>
+                    <a href="cakes.html">Cakes</a>
+                    <a href="breads.html">Breads</a>
+                    <a href="pastries.html">Pastries</a>
+                    <a href="cupcakes.html">Cupcakes</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="sundaes.html">Sundaes</a>
+                    <a href="croissants.html">Croissants</a>
+                    <a href="pizzas.html">Pizzas</a>
+                    <a href="special.html">Special Items</a>
+                    <a href="muffins.html">Muffins</a>
+                    <a href="drinks.html">Drinks</a>
+                    <a href="sandwiches.html">Sandwiches</a>
+                    <a href="pies.html">Pies</a>
+                    <a href="vegan.html">Vegan Food</a>
+                    <a href="proteinbars.html">Protein Bars</a>
+                    <a href="seasonal.html">Seasonal Items</a>
+
+
+                </div>
+            </div>
+        </div>
+<a href="/cart.html" class="cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</a>
+
+
+    </nav>
+    <!-- Hero Section -->
+    <section class="special-hero">
+        <div class="special-hero-content">
+            <span class="hero-tag">Limited Creations</span>
+            <h1>ButterBloom Special Items</h1>
+            <p>Exclusive handcrafted desserts, available for a short time only.</p>
+        </div>
+    </section>
+<!-- CATEGORY FILTER BUTTONS -->
+    <div class="gallery-filter">
+    <a class="filter-btn" href="menu.html">All</a>
+    <a class="filter-btn" href="cakes.html">Cakes</a>
+    <a class="filter-btn" href="breads.html">Breads</a>
+    <a class="filter-btn" href="pastries.html">Pastries</a>
+    <a class="filter-btn" href="cupcakes.html">Cupcakes</a>
+    <a class="filter-btn" href="cookies.html">Cookies</a>
+    <a class="filter-btn" href="sundaes.html">Sundaes</a>
+    <a class="filter-btn" href="croissants.html">Croissants</a>
+    <a class="filter-btn" href="pizzas.html">Pizzas</a>
+    <a class="filter-btn active" href="special.html">Special Items</a>
+    <a class="filter-btn" href="muffins.html">Muffins</a>
+    <a class="filter-btn" href="drinks.html">Drinks</a>
+    <a class="filter-btn" href="sandwiches.html">Sandwiches</a>
+    <a class="filter-btn" href="pies.html">Pies</a>
+    <a class="filter-btn" href="vegan.html">Vegan Food</a>
+    <a class="filter-btn" href="proteinbars.html">Protein Bars</a>
+    <a class="filter-btn" href="seasonal.html">Seasonal Items</a>
+</div>
+    <!-- Category Buttons -->
+    <div class="special-categories">
+        <a href="#pastries" class="category-btn">Pastries</a>
+        <a href="#tarts" class="category-btn">Tarts</a>
+        <a href="#mini-cakes" class="category-btn">Mini Cakes</a>
+        <a href="#seasonal" class="category-btn">Seasonal</a>
+    </div>
+
+    <!-- ALL ITEMS GALLERY -->
+    <div id="all" class="gallery">
+        <!-- Pastries -->
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1713274786339-ffeaea239ea5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzl8fGJ1dHRlciUyMHBhc3RyeXxlbnwwfHwwfHx8MA%3D%3D" alt="Signature Butter Croissant">
+            <div class="cake-info">
+                <h3>Signature Butter pastry</h3>
+                <span class="price">Rs. 450</span>
+                <p>Ultra flaky French-style croissant.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Signature Butter pastry">
+                
+                    <label>Qty:</label>
+                    <input type="number" name="quantity" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1577110949352-b27e8eff8a5f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzV8fGVjbGFpciUyMGNha2V8ZW58MHx8MHx8fDA%3D" alt="Chocolate Éclair">
+            <div class="cake-info">
+                <h3>Chocolate Éclair</h3>
+                <span class="price">Rs. 350</span>
+                <p>Soft choux pastry filled with chocolate cream.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Chocolate Éclair">
+
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+        <!-- Tarts -->
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1547043184-599cd7e6acb9?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHRhcnR8ZW58MHx8MHx8fDA%3D" alt="Berry Tart">
+            <div class="cake-info">
+                <h3>Berry Tart</h3>
+                <span class="price">Rs. 500</span>
+                <p>Buttery tart filled with fresh berries and cream.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Berry Tart">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1545587163-6c75ce439d47?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjN8fHRhcnR8ZW58MHx8MHx8fDA%3D" alt="Chocolate Tart">
+            <div class="cake-info">
+                <h3>Chocolate Tart</h3>
+                <span class="price">Rs. 520</span>
+                <p>Rich chocolate filling on buttery crust.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Chocolate Tart">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+        <!-- Mini Cakes -->
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1609618299678-b83374aebe62?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzJ8fHRhcnR8ZW58MHx8MHx8fDA%3D" alt="Red Velvet Mini">
+            <div class="cake-info">
+                <h3>Red Velvet Mini</h3>
+                <span class="price">Rs. 300</span>
+                <p>Soft red velvet mini cakes with cream cheese frosting.</p>
+                <form method="POST" action="/ad_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Red Velvet Mini">
+
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1622419015886-5e773bf6006e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzB8fGVjbGFpciUyMGNha2V8ZW58MHx8MHx8fDA%3D" alt="Chocolate Mini Cake">
+            <div class="cake-info">
+                <h3>Chocolate Mini Cake</h3>
+                <span class="price">Rs. 320</span>
+                <p>Chocolate cake bites topped with ganache.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Chocolate Mini Cake">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+        <!-- Seasonal -->
+        <div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1670604210741-cdc0b71aea39?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dGFydHxlbnwwfHwwfHx8MA%3D%3D" alt="Mango Delight">
+            <div class="cake-info">
+                <h3>Mango Delight</h3>
+                <span class="price">Rs. 400</span>
+                <p>Fresh seasonal mango layers with cream.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Mango Delight">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1663840344886-2fe30caf0a70?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fHB1bXBraW4lMjBwaWV8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Pumpkin Spice Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Pumpkin Spice Cake">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <div id="pastries" class="gallery">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1570299882315-c4c41c78292c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cHVtcGtpbiUyMHBpZXxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Pumpkin Mighty Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="pumpkin Mighty Cake">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1714669899908-4b151851ee2a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cHVtcGtpbiUyMGNha2V8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Special Caramel Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect treat of Cramel Cake.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Special Caramel Cake">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1673337265958-720aaa08d4ee?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2FrZSUyMHBpZWNlfGVufDB8fDB8fHww" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Lavendar Pastry</h3>
+                <span class="price">Rs. 420</span>
+                <p>Meet with elegance and sweetness.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Lavendar Pastry">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1685457955974-af373f2d5236?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8c21hbGwlMjBjYWtlJTIwd2hpdGV8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Three Milk Pastry</h3>
+                <span class="price">Rs. 420</span>
+                <p>Bloomy and Tasty small cakes.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Three Milk Pastry">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1714678790269-48e9a87cab13?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGNha2UlMjBwaWVjZXxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3> Signature White Milk Pastry</h3>
+                <span class="price">Rs. 420</span>
+                <p>Soft sponge and made with Delight bliss.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="" value="Signature White Milk Pastry">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1559329373-78f77851b979?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjR8fGNha2UlMjBwaWVjZXxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Special Rose Pastry</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Special Rose Pastry">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="tarts" class="gallery">
+        <!-- Only tarts items -->
+         <div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1670604210741-cdc0b71aea39?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dGFydHxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Mango Tart</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Mango Tart">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1620980776848-84ac10194945?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGFydHxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Fruit Tart</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Fruit Tart">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1646321155195-44f0a4f91d1b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8dGFydHxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Blueberry Tart</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Blueberry Tart">
+
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1692833836149-7f35c8d9fccb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8dGFydHxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Red delight</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Red delight">
+    
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1623670640497-0f7fa2ee09bc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fHRhcnR8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Mushroom Tart</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Mushroom Tart">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1720117944128-fa348a40b54e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzB8fHRhcnR8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Cheese Tart</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Cheese Tart">
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="mini-cakes" class="gallery">
+        <!-- Only mini cakes items -->
+         <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1581344797783-b6f505d6300e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHNtYWxsJTIwY2FrZXN8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Purple Dolly Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Purple Dolly Cake">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1671851582844-17a1bfc8f749?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzV8fHNtYWxsJTIwY2FrZXN8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Cute Vanilla Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Cute Vanilla Cake">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1653469742883-c47111ae3bc4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDB8fHNtYWxsJTIwY2FrZXN8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Lavendar Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Lavendar Cake">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1740731304872-ddf00532f94f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDd8fHNtYWxsJTIwY2FrZXN8ZW58MHx8MHx8fDA%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Cute Strawberry Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Cute Strawberry Cake">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1559329374-a792174e7a1e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c21hbGwlMjBjYWtlc3xlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>White Berry Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="White Berry Cake">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1762950350879-650b940db566?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fG1pbmklMjBjYWtlfGVufDB8fDB8fHww" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Pink Small Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Pink Small Cake">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="seasonal" class="gallery">
+        <!-- Only seasonal items -->
+         <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1766657706088-68ea5ecb5823?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8c2Vhc29uYWwlMjBiYWtlcnklMjBpdGVtfGVufDB8fDB8fHww" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Santa Cookie</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect fall treat with pumpkin and spices.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Santa Cookie">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1720616740514-b7efdea1f307?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c2Vhc29uYWwlMjBiYWtlcnklMjBpdGVtfGVufDB8fDB8fHww" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Peach Cake</h3>
+                <span class="price">Rs. 420</span>
+                <p>Best and Sweet in Taste.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Peach Cake">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1606589122887-39ac5f05be25?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzF8fHNlYXNvbmFsJTIwYmFrZXJ5JTIwaXRlbXxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Orange loaf</h3>
+                <span class="price">Rs. 420</span>
+                <p>Instant gratification.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Orange loaf">
+        
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1669257002133-fcd5d2d212b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjF8fHNlYXNvbmFsJTIwYmFrZXJ5JTIwaXRlbXxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Choclate filled Sponge</h3>
+                <span class="price">Rs. 420</span>
+                <p>Sweetness filled</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Chocolate filled Sponge">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1716978247825-860276f0d8f2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fHNlYXNvbmFsJTIwYmFrZXJ5JTIwaXRlbXxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Special Carrot Pie</h3>
+                <span class="price">Rs. 420</span>
+                <p>Perfect Taste and Might.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Special Carrot Cake">
+                
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div><div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1763161693132-419185d03e6f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHNlYXNvbmFsJTIwYmFrZXJ5JTIwaXRlbXxlbnwwfHwwfHx8MA%3D%3D" alt="Pumpkin Spice Cake">
+            <div class="cake-info">
+                <h3>Strawberry Signature Moth</h3>
+                <span class="price">Rs. 420</span>
+                <p>perfect joy and watering.</p>
+                <form method="POST" action="/add_to_cart">
+    <!-- Hidden field for item ID -->
+    <input type="hidden" name="item" value="Strawberry Signature Moth">
+            
+                    <label>Qty:</label>
+                    <input type="number" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+  <script src="cart.js"></script>
+</body>
+</html>
+    

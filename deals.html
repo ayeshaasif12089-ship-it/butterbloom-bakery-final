@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ButterBloom Bakery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="deal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div id="cart-message" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #6d4c41;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 9999;
+">
+    Item added to cart!
+</div>
+
+   
+    <nav class="navbar">
+       
+<div class="logo">
+    <img src="butter_bloom.png" alt="ButterBloom" height="60">
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+<div class="search-box">
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Search..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="dropdown-content">
+                <div class="dropdown-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="deals.html">Deals</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Login</a>
+                    <a href="review.html">Reviews</a>
+                </div>
+                <div class="dropdown-section">
+                    <h4>Categories</h4>
+                    <a href="cakes.html">Cakes</a>
+                    <a href="breads.html">Breads</a>
+                    <a href="pastries.html">Pastries</a>
+                    <a href="cupcakes.html">Cupcakes</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="sundaes.html">Sundaes</a>
+                    <a href="croissants.html">Croissants</a>
+                    <a href="pizzas.html">Pizzas</a>
+                    <a href="special.html">Special Items</a>
+                    <a href="muffins.html">Muffins</a>
+                    <a href="drinks.html">Drinks</a>
+                    <a href="sandwiches.html">Sandwiches</a>
+                    <a href="pies.html">Pies</a>
+                    <a href="vegan.html">Vegan Food</a>
+                    <a href="proteinbars.html">Protein Bars</a>
+                    <a href="seasonal.html">Seasonal Items</a>
+
+
+                </div>
+            </div>
+        </div>
+<a href="/cart.html" class="cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</a>
+
+    </nav>
+    <!-- HERO SECTION -->
+<section class="deals-hero">
+    <h1>Hot Deals 🔥</h1>
+    <p>Special discounts just for you! Grab them before they’re gone.</p>
+</section>
+
+<!-- DEALS LIST -->
+<section class="deals-list">
+
+    <!-- Deal 1 -->
+    <div class="deal-item">
+        <div class="deal-badge bogo">BOGO</div>
+        <img src="https://www.shutterstock.com/image-photo/close-breakfast-crepes-stuffed-cream-600nw-2510676553.jpg" alt="Cheese Rolls">
+        <h3>Cheese Rolls</h3>
+        <p class="combo-text">Buy 2, Get 1 Free!</p>
+        <span class="original-price">Rs 550</span>
+        <span class="discounted-price">Rs 500</span>
+        <form method="POST" action="/add_to_cart">
+            <label>Qty:</label>
+            <input type="number" name="quantity" value="1" min="1">
+            <input type="hidden" name="item_name" value="Cheese Rolls">
+            <input type="hidden" name="price" value="500">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Deal 2 -->
+    <div class="deal-item">
+        <div class="deal-badge discount">-10%</div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJRlgCajJFheP1gh4c3pO_4EMHC7BjcUSSHQ&s" alt="Cinnamon Rolls">
+        <h3>Cinnamon Rolls</h3>
+        <span class="original-price">Rs 480</span>
+        <span class="discounted-price">Rs 430</span>
+        <form method="POST" action="/add_to_cart">
+            <label>Qty:</label>
+            <input type="number" name="quantity" value="1" min="1">
+            <input type="hidden" name="item_name" value="Cinnamon Rolls">
+            <input type="hidden" name="price" value="430">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Deal 3 -->
+    <div class="deal-item">
+        <div class="deal-badge bogo">BOGO</div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB2CyakWYKwR2aVt4Uipnf2AJCvm2Om3_Skw&s" alt="Gingerbread Cookies">
+        <h3>Gingerbread Cookies</h3>
+        <span class="original-price">Rs 400</span>
+        <span class="discounted-price">Rs 380</span>
+        <form method="POST" action="/add_to_cart">
+            <label>Qty:</label>
+            <input type="number" name="quantity" value="1" min="1">
+            <input type="hidden" name="item_name" value="Gingerbread Cookies">
+            <input type="hidden" name="price" value="380">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Deal 4 -->
+    <div class="deal-item">
+        <div class="deal-badge combo">Combo</div>
+        <img src="https://img.freepik.com/premium-photo/two-plastic-glass-taiwan-ice-milk-tea-with-boba-bubble-sweet-drink-big-small-plastic-cup-white-background-drink-food-concept_34056-660.jpg" alt="Boba Tea">
+        <h3>Boba Tea</h3>
+        <p class="combo-text">Buy 1, Get 1 Small Free!</p>
+        <span class="original-price">Rs 480</span>
+        <span class="discounted-price">Rs 450</span>
+        <form method="POST" action="/add_to_cart">
+            <label>Qty:</label>
+            <input type="number" name="quantity" value="1" min="1">
+            <input type="hidden" name="item_name" value="Boba Tea">
+            <input type="hidden" name="price" value="450">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Deal 5 -->
+    <div class="deal-item">
+        <div class="deal-badge discount">-5%</div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShzzNyoizPRP2l260HBMRKahm53_w1iq57fw&s" alt="Fresh Fruit Tart">
+        <h3>Fresh Fruit Tart</h3>
+        <span class="original-price">Rs 550</span>
+        <span class="discounted-price">Rs 520</span>
+        <form method="POST" action="/add_to_cart">
+            <label>Qty:</label>
+            <input type="number" name="quantity" value="1" min="1">
+            <input type="hidden" name="item_name" value="Fresh Fruit Tart">
+            <input type="hidden" name="price" value="520">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+
+    <!-- Deal 6 -->
+    <div class="deal-item">
+        <div class="deal-badge bogo">BOGO</div>
+        <img src="https://www.cookedandloved.com/wp-content/uploads/2023/12/mango-cheesecake-recipe-feature-2.jpg" alt="Mango Cheesecake">
+        <h3>Mango Cheesecake</h3>
+        <span class="original-price">Rs 620</span>
+        <span class="discounted-price">Rs 600</span>
+        <form method="POST" action="/add_to_cart">
+            <label>Qty:</label>
+            <input type="number" name="quantity" value="1" min="1">
+            <input type="hidden" name="item_name" value="Mango Cheesecake">
+            <input type="hidden" name="price" value="600">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+    <!-- Deal 4 -->
+    <div class="deal-item">
+        <div class="deal-badge combo">Combo</div>
+        <img src="https://somebodyfeedseb.com/wp-content/uploads/2025/06/2025.04.17-Chicken-fajita-pizza-9579.jpg" alt="Boba Tea">
+        <h3>Fajita Pizza</h3>
+        <p class="combo-text">Buy 1, Get 1 Small Free!</p>
+        <span class="original-price">Rs 1100</span>
+        <span class="discounted-price">Rs 1010</span>
+        <form method="POST" action="/add_to_cart">
+            <label>Qty:</label>
+            <input type="number" name="quantity" value="1" min="1">
+            <input type="hidden" name="item_name" value="pizza">
+            <input type="hidden" name="price" value="1010">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+    <!-- Deal 2 -->
+    <div class="deal-item">
+        <div class="deal-badge discount">-10%</div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMZuKpnsDnxmjYHLk4DqiWGhQumcgLph8mpA&s" alt="Chocolate sundae">
+        <h3>Chocolate Sundae</h3>
+        <span class="original-price">Rs 580</span>
+        <span class="discounted-price">Rs 530</span>
+        <form method="POST" action="/add_to_cart">
+            <label>Qty:</label>
+            <input type="number" name="quantity" value="1" min="1">
+            <input type="hidden" name="item_name" value="sundae">
+            <input type="hidden" name="price" value="430">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+
+
+</section>
+  <script src="cart.js"></script>
+</body>
+</html>

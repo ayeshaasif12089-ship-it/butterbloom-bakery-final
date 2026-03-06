@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ButterBloom Bakery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="croissants.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+<div id="cart-message" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #6d4c41;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 9999;
+">
+    Item added to cart!
+</div>
+
+    <!-- NAVBAR WITH DROPDOWN -->
+    <nav class="navbar">
+        <!-- CHANGE THIS LINE: -->
+<div class="logo">
+    <img src="butter_bloom.png" alt="ButterBloom" height="60">
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+<div class="search-box">
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Search..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="dropdown-content">
+                <div class="dropdown-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="deals.html">Deals</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Login</a>
+                    <a href="review.html">Reviews</a>
+                </div>
+                <div class="dropdown-section">
+                    <h4>Categories</h4>
+                    <a href="cakes.html">Cakes</a>
+                    <a href="breads.html">Breads</a>
+                    <a href="pastries.html">Pastries</a>
+                    <a href="cupcakes.html">Cupcakes</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="sundaes.html">Sundaes</a>
+                    <a href="croissants.html">Croissants</a>
+                    <a href="pizzas.html">Pizzas</a>
+                    <a href="special.html">Special Items</a>
+                    <a href="muffins.html">Muffins</a>
+                    <a href="drinks.html">Drinks</a>
+                    <a href="sandwiches.html">Sandwiches</a>
+                    <a href="pies.html">Pies</a>
+                    <a href="vegan.html">Vegan Food</a>
+                    <a href="proteinbars.html">Protein Bars</a>
+                    <a href="seasonal.html">Seasonal Items</a>
+
+
+                </div>
+            </div>
+        </div>
+<a href="/cart.html" class="cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</a>
+
+
+    </nav>
+
+<!-- HERO -->
+<section class="category-hero">
+    <h1>Our Croissants</h1>
+    <p>Flaky, buttery croissants baked fresh every day 🥐</p>
+</section>
+<!-- CATEGORY FILTER BUTTONS -->
+    <div class="gallery-filter">
+    <a class="filter-btn" href="menu.html">All</a>
+    <a class="filter-btn" href="cakes.html">Cakes</a>
+    <a class="filter-btn" href="breads.html">Breads</a>
+    <a class="filter-btn" href="pastries.html">Pastries</a>
+    <a class="filter-btn" href="cupcakes.html">Cupcakes</a>
+    <a class="filter-btn" href="cookies.html">Cookies</a>
+    <a class="filter-btn" href="sundaes.html">Sundaes</a>
+    <a class="filter-btn active" href="croissants.html">Croissants</a>
+    <a class="filter-btn" href="pizzas.html">Pizzas</a>
+    <a class="filter-btn" href="special.html">Special Items</a>
+    <a class="filter-btn" href="muffins.html">Muffins</a>
+    <a class="filter-btn" href="drinks.html">Drinks</a>
+    <a class="filter-btn" href="sandwiches.html">Sandwiches</a>
+    <a class="filter-btn" href="pies.html">Pies</a>
+    <a class="filter-btn" href="vegan.html">Vegan Food</a>
+    <a class="filter-btn" href="proteinbars.html">Protein Bars</a>
+    <a class="filter-btn" href="seasonal.html">Seasonal Items</a>
+</div>
+   
+<!-- GALLERY -->
+<section class="gallery">
+
+    <!-- 1 -->
+    <div class="gallery-item">
+        <img src="https://plus.unsplash.com/premium_photo-1692809723031-98c72b1871c7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y3JvaXNzYW50c3xlbnwwfHwwfHx8MA%3D%3D" alt="">
+        <div class="cake-info">
+            <h3>Classic Butter Croissant</h3>
+            <span class="price">Rs. 180</span>
+            <p>Golden flaky croissant with rich butter.</p>
+            <form method="POST" action="/add_to_cart">
+            <div class="quantity-cart">
+                <input type="hidden" name="item" value="Classic Butter Croissant">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Chocolate Croissant</h3>
+            <span class="price">Rs. 220</span>
+            <p>Filled with smooth chocolate.</p>
+            <form method="POST" action="/add_to_cart">
+                <input type="hidden" name="item" value="Chocolate Croissant">
+            <div class="quantity-cart">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="gallery-item">
+        <img src="https://plus.unsplash.com/premium_photo-1676929362309-b126513ccf66?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Almond Croissant</h3>
+            <span class="price">Rs. 240</span>
+            <p>Topped with crunchy almonds.</p>
+            <form method="POST" action="/add_to_cart">
+                <input type="hidden" name="item" value="Almond Croissant">
+            <div class="quantity-cart">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="gallery-item">
+        <img src="https://plus.unsplash.com/premium_photo-1692913216152-790e80ddc9e8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Cheese Croissant</h3>
+            <span class="price">Rs. 210</span>
+            <p>Melted cheese inside flaky layers.</p>
+            <form method="POST" action="/add_to_cart">
+            <div class="quantity-cart">
+                <input type="hidden" name="item" value="Cheese Croissant">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600521853186-93b88b3a07b0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjJ8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Strawberry Croissant</h3>
+            <span class="price">Rs. 230</span>
+            <p>Sweet strawberry cream filling.</p>
+            <form method="POST" action="/add_to_cart">
+            <div class="quantity-cart">
+                <input type="hidden" name="item" value="Strawberry Croissant">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1618417759267-59746545fb5d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Vanilla Cream Croissant</h3>
+            <span class="price">Rs. 230</span>
+            <p>Soft vanilla custard filling.</p>
+            <form method="POST" action="/add_to_cart">
+            <div class="quantity-cart">
+                <input type="hidden" name="item" value="Vanilla Cream Croissant">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1586657263857-346c4b712ff5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Hazelnut Croissant</h3>
+            <span class="price">Rs. 250</span>
+            <p>Nutty hazelnut cream inside.</p>
+            <form method="POST" action="/add_to_cart">
+            <div class="quantity-cart">
+                <input type="hidden" name="item" value="Hazelnut Croissant">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="gallery-item">
+        <img src="https://plus.unsplash.com/premium_photo-1664205766245-e9db1b98b41d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTN8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Cinnamon Croissant</h3>
+            <span class="price">Rs. 210</span>
+            <p>Warm cinnamon flavor.</p>
+            <form method="POST" action="/add_to_cart">
+            <div class="quantity-cart">
+                <input type="hidden" name="item" value="Cinnamon Croissant">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1667804958771-1ad1363cacec?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODZ8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Blueberry Croissant</h3>
+            <span class="price">Rs. 240</span>
+            <p>Blueberry filled delight.</p>
+            <form method="POST" action="/add_to_cart">
+            <div class="quantity-cart">
+                <input type="hidden" name="item" value="Blueberry Croissant">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="gallery-item">
+        <img src="https://plus.unsplash.com/premium_photo-1674562179799-f19ff11fc7f3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzV8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D" alt="">
+        <div class="cake-info">
+            <h3>Honey Croissant</h3>
+            <span class="price">Rs. 200</span>
+            <p>Light honey sweetness.</p>
+            <form method="POST" action="/add_to_cart">
+            <div class="quantity-cart">
+                <input type="hidden" name="item" value="Honey Croissant">
+                <input type="number"name="quantity" value="1" min="1">
+                <button>Add to Cart</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 11–15 -->
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1631129023315-7ef0e76faaed?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODB8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D"><div class="cake-info"><h3>Nutella Croissant</h3><span class="price">Rs. 260</span><p>Kids favorite.</p><form method="POST" action="/add_to_cart"><div class="quantity-cart"><input type="hidden" name="item" value="Nutella Croissant"><input type="number" name="quantity"value="1"><button>Add to Cart</button></div></form></div></div>
+
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1613187869034-fa8e42b2ab1c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTIxfHxjcm9pc3NhbnRzfGVufDB8fDB8fHww"><div class="cake-info"><h3>Pistachio Croissant</h3><span class="price">Rs. 270</span><p>Premium pistachio cream.</p><form method="POST" action="/add_to_cart"><input type="hidden" name="item" value="Pistachio Croissant"><div class="quantity-cart"><input type="number"name="quantity" value="1"><button>Add to Cart</button></div></form></div></div>
+
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1636294153307-e38cbf295a87?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nzd8fGNyb2lzc2FudHN8ZW58MHx8MHx8fDA%3D"><div class="cake-info"><h3>Caramel Croissant</h3><span class="price">Rs. 240</span><p>Soft caramel filling.</p><form method="POST" action="/add_to_cart"><div class="quantity-cart"><input type="hidden" name="item" value="Caramel Croissant"><input type="number"name="quantity" value="1"><button>Add to Cart</button></div></form></div></div>
+
+    <div class="gallery-item"><img src="https://plus.unsplash.com/premium_photo-1676929360029-65fadc001ff7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTMxfHxjcm9pc3NhbnRzfGVufDB8fDB8fHww"><div class="cake-info"><h3>Lemon Croissant</h3><span class="price">Rs. 220</span><p>Fresh lemon cream.</p><form method="POST" action="/add_to_cart"><div class="quantity-cart"><input type="hidden" name="item" value="Lemon Croissant"><input type="number" name="quantity"value="1"><button>Add to Cart</button></div></form></div></div>
+
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1660988819745-249506418250?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTYzfHxjcm9pc3NhbnRzfGVufDB8fDB8fHww"><div class="cake-info"><h3>Mini Croissant</h3><span class="price">Rs. 150</span><p>Small & buttery.</p><form method="POST" action="/add_to_cart"><div class="quantity-cart"><input type="hidden" name="item" value="Mini Croissant"><input type="number"name="quantity" value="1"><button>Add to Cart</button></div></form></div></div>
+
+</section>
+  <script src="cart.js"></script>
+</body>
+</html>
+

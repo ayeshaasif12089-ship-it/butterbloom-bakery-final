@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ButterBloom Bakery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR WITH DROPDOWN -->
+    <nav class="navbar">
+        <!-- CHANGE THIS LINE: -->
+<div class="logo">
+    <img src="butter_bloom.png" alt="ButterBloom" height="60">
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+<div class="search-box">
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Search..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="dropdown-content">
+                <div class="dropdown-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="deals.html">Deals</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Login</a>
+                    <a href="review.html">Reviews</a>
+                </div>
+                <div class="dropdown-section">
+                    <h4>Categories</h4>
+                    <a href="cakes.html">Cakes</a>
+                    <a href="breads.html">Breads</a>
+                    <a href="pastries.html">Pastries</a>
+                    <a href="cupcakes.html">Cupcakes</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="sundaes.html">Sundaes</a>
+                    <a href="croissants.html">Croissants</a>
+                    <a href="pizzas.html">Pizzas</a>
+                    <a href="special.html">Special Items</a>
+                    <a href="muffins.html">Muffins</a>
+                    <a href="drinks.html">Drinks</a>
+                    <a href="sandwiches.html">Sandwiches</a>
+                    <a href="pies.html">Pies</a>
+                    <a href="vegan.html">Vegan Food</a>
+                    <a href="proteinbars.html">Protein Bars</a>
+                    <a href="seasonal.html">Seasonal Items</a>
+        
+                </div>
+            </div>
+        </div>
+<a href="/cart.html" class="cart">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</a>
+
+        
+    </nav>
+    <section class="hero about-hero">
+        <div class="hero-content">
+            <h1>About ButterBloom Bakery</h1>
+            <p>Crafted with passion, quality, and love for every bite</p>
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="about-section">
+    <div class="container about-container">
+        <!-- Text Box -->
+        <div class="story-box">
+            <h2>Our Story</h2>
+            <p>
+                At ButterBloom Bakery, we believe that every bite should tell a story. 
+                Founded with a passion for crafting exceptional desserts, our bakery combines 
+                timeless recipes with modern creativity. From rich, velvety cakes to delicate 
+                pastries and artisan breads, each creation is made with the finest ingredients 
+                and utmost care. Our mission is to bring joy and indulgence to every customer, 
+                making each visit to ButterBloom a truly memorable experience.
+            </p>
+        </div>
+        <!-- Image Box -->
+        <div class="about-image">
+            <img src="https://plus.unsplash.com/premium_photo-1681826507324-0b3c43928753?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGJha2VyeXxlbnwwfHwwfHx8MA%3D%3D" alt="Our Bakery">
+        </div>
+    </div>
+</section>
+<!-- OUR PHILOSOPHY -->
+<section class="our-philosophy section-padding">
+    <div class="philosophy-container">
+        <div class="philosophy-text">
+            <h2>Our Philosophy</h2>
+            <p>
+                At ButterBloom Bakery, we believe in crafting desserts that delight every sense. 
+                We source only the finest ingredients, blend traditional techniques with creativity, 
+                and bake with love in every bite. Our philosophy is simple: quality, passion, and joy in every creation.
+            </p>
+        </div>
+        <div class="philosophy-image">
+            <img src="https://media.istockphoto.com/id/1076244572/photo/cooking-master-class-in-bakery-chef-with-his-assistant-showing-ready-samples-of-baking-test.jpg?s=612x612&w=0&k=20&c=bpN3vp1wYHiDQRVnyHoJJSQr23bGo4FcR533vPfYx4Y=" alt="Our Philosophy">
+        </div>
+    </div>
+</section>
+    <!-- OUR CHEFS -->
+    <section class="our-chefs section-padding">
+    <div class="container">
+
+        <div class="chef-section-box">
+            <h2 class="section-title">Meet Our Chefs</h2>
+            <p class="section-intro">
+    Our chefs are the heart of ButterBloom — blending creativity, precision, 
+    and passion to craft desserts that feel as good as they taste.
+</p>
+
+
+            <div class="chefs-grid">
+                <div class="chef-profile">
+                    <img src="https://media.istockphoto.com/id/627198906/photo/busy-morning-in-the-bakery.jpg?s=612x612&w=0&k=20&c=t7CloFJ7tS_53L4FFim9NIp-ZNyFGPlQcwH1mqe80jo=" alt="Chef">
+                    <h3>Chef Ayaan</h3>
+                    <p>Head Pastry Chef</p>
+                </div>
+
+                <div class="chef-profile">
+                    <img src="https://media.istockphoto.com/id/517074248/photo/baker-holding-baguettes-at-the-manufacturing.jpg?s=612x612&w=0&k=20&c=bmCWtMQFsXCnrlLiJ4aYeF7a6q648BuClQPgm2ljrwc=" alt="Chef">
+                    <h3>Chef Zara</h3>
+                    <p>Chocolate Specialist</p>
+                </div>
+
+                <div class="chef-profile">
+                    <img src="https://media.istockphoto.com/id/535476743/photo/pretty-baker-smiling-at-camera.jpg?s=612x612&w=0&k=20&c=3KO8cAdZqh-p94jTTz9rEzD6DQEOchus5u01ifwnGGk=" alt="Chef">
+                    <h3>Chef Hamza</h3>
+                    <p>Artisan Baker</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- OUR INGREDIENTS -->
+<section class="our-ingredients section-padding">
+    <div class="container">
+        <h2 class="section-title">Our Ingredients</h2>
+        <div class="ingredients-grid">
+            <div class="ingredient-card">
+                <img src="https://images.unsplash.com/photo-1627735483792-233bf632619b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZmxvdXJ8ZW58MHx8MHx8fDA%3D" alt="Organic Flour">
+                <h3>Organic Flour</h3>
+                <p>We use only 100% organic flour for a healthy, soft texture.</p>
+            </div>
+            <div class="ingredient-card">
+                <img src="https://images.unsplash.com/photo-1590912710024-6d51a6771abd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YnV0dGVyfGVufDB8fDB8fHww" alt="Fresh Butter">
+                <h3>Fresh Butter</h3>
+                <p>Premium unsalted butter that enhances the flavor of our pastries.</p>
+            </div>
+            <div class="ingredient-card">
+                <img src="https://media.istockphoto.com/id/641428548/photo/baker-adding-blueberries-to-a-cake.webp?a=1&b=1&s=612x612&w=0&k=20&c=aDU5Kmq01rP7h29XJICtxPwXltsCRwNwfcLQ4sy0rK8=" alt="Seasonal Fruits">
+                <h3>Seasonal Fruits</h3>
+                <p>Handpicked fresh fruits to add natural sweetness and color.</p>
+            </div>
+            <div class="ingredient-card">
+                <img src="https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2hvY29sYXRlfGVufDB8fDB8fHww" alt="Quality Chocolate">
+                <h3>Quality Chocolate</h3>
+                <p>Rich, smooth chocolate sourced from trusted suppliers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- VISIT US SECTION -->
+<section class="visit-us">
+    <div class="visit-overlay">
+        <div class="visit-content">
+            <h2>Visit ButterBloom Bakery</h2>
+            <p>Step into our world of delightful pastries, cakes, and breads crafted with love and care. Come and experience the cozy ambiance yourself!</p>
+            <div class="visit-buttons">
+                <a href="menu.html" class="btn">View Menu</a>
+                <a href="contact.html" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-choose section-padding">
+    <div class="container">
+
+        <div class="why-box">
+            <div class="heading-box">
+                <h2 class="section-title">Why Choose ButterBloom</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Fresh Ingredients</h3>
+                    <p>We source only premium ingredients for the best taste.</p>
+                </div>
+
+                <div class="feature-box">
+                    <i class="fas fa-award"></i>
+                    <h3>Expert Bakers</h3>
+                    <p>Our chefs are trained to craft perfect desserts every time.</p>
+                </div>
+
+                <div class="feature-box">
+                    <i class="fas fa-heart"></i>
+                    <h3>Made With Love</h3>
+                    <p>Every dessert is baked with care, passion, and love.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ButterBloom Bakery</h3>
+                <p>Indulge in our finest pastries, cakes and breads. Crafted with love every single day.</p>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#">Menu</a>
+                <a href="#">Deals</a>
+                <a href="#">Gallery</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Categories</h4>
+                <a href="#">Cakes</a>
+                <a href="#">Breads</a>
+                <a href="#">Pastries</a>
+                <a href="#">Cupcakes</a>
+                <a href="#">Cookies</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-phone"></i> 0323-4545603</p>
+                <p><i class="fas fa-envelope"></i> butterbloom@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ButterBloom Bakery. All rights reserved.</p>
+        </div>
+    </footer>
+      <script src="cart.js"></script>
+</body>
+</html>

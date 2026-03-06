@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | ButterBloom Bakery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f0e6;
+            padding: 40px;
+            color: #3e2723;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6d4c41;
+            margin-bottom: 30px;
+        }
+
+        .checkout-box {
+            max-width: 600px;
+            margin: auto;
+            background: #d7ccc8;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row div {
+            flex: 1;
+        }
+
+        .btn {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            background: #6d4c41;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #5d4037;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🧾 Checkout</h1>
+
+    <div class="checkout-box">
+        <form method="POST" action="/confirm_order">
+
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Ayesha Asif" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" placeholder="03XX-XXXXXXX" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="ayesha@gmail.com" required>
+
+            <label>Delivery Address</label>
+            <textarea name="address" placeholder="House No, Street, Area, City" required></textarea>
+
+            <div class="row">
+                <div>
+                    <label>City</label>
+                    <input type="text" name="city" value="Lahore" required>
+                </div>
+                <div>
+                    <label>Location</label>
+                    <select name="location" required>
+                        <option value="UET Lahore">UET Lahore</option>
+                        <option value="DHA">DHA</option>
+                        <option value="Johar Town">Johar Town</option>
+                        <option value="Model Town">Model Town</option>
+                        <option value="Gulberg">Gulberg</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>Payment Method</label>
+            <select name="payment" required>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Card">Debit/Credit Card</option>
+                <option value="Easypaisa">Easypaisa</option>
+                <option value="JazzCash">JazzCash</option>
+            </select>
+
+            <button type="submit" class="btn">Confirm Order</button>
+
+            <p class="note">Your order will be delivered within 30–45 minutes.</p>
+
+        </form>
+    </div>
+
+</body>
+</html>

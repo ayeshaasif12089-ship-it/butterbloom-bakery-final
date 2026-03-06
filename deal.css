@@ -1,0 +1,429 @@
+:root {
+    --gold: #D4A574;
+    --brown: #8B5E34;
+    --cream: #F8F1E9;
+    --accent: #b25151;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:'Times New Roman', Times, serif;
+    color: var(--brown);
+    background: #faf7f3;
+    padding-top: 120px; /* FIX navbar overlap */
+}
+/* NAVBAR */
+.navbar {
+    background: var(--brown);
+    color: white;
+    padding: 0.7rem 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    font-size: 1.3rem;
+    font-style:italic;
+    font-weight: bolder;
+    font-family: 'Times New Roman', Times, serif;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    transition: background0.3s;
+}
+
+.nav-links a:hover {
+    background: var(--gold);
+}
+/* ADD TO YOUR style.css - AFTER .navbar {} */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 90px;
+    width: auto;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: var(--gold);
+    color: var(--brown);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+/* SCROLLABLE DROPDOWN - ADD THIS */
+
+/* PERFECT TEXT COLORS ON DARK BROWN */
+.dropdown-content {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--brown);           /* DARK BROWN BG */
+    min-width: 250px;
+    max-height: 450px;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px rgba(139,94,52,0.5);
+    border-radius: 20px;
+    border: 3px solid var(--gold);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+    transition: all 0.4s ease;
+}
+
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* GOLD SCROLLBAR */
+.dropdown-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+.dropdown-content::-webkit-scrollbar-track {
+    background: rgba(212,165,116,0.2);
+}
+
+.dropdown-content::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+.dropdown-content::-webkit-scrollbar-thumb:hover {
+    background: #fff;
+}
+
+/* HEADERS - WHITE TEXT */
+.dropdown-section h4 {
+    color: #fff !important;             /* WHITE HEADERS */
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+    font-weight: bold;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--gold);
+    text-align: center;
+}
+
+/* CATEGORIES HEADER - GOLD */
+.dropdown-section:last-child h4 {
+    font-size: 1.8rem;
+    color:white !important;      /* GOLD FOR CATEGORIES */
+}
+
+/* LINKS - CREAM TEXT (PERFECT ON DARK BG) */
+.dropdown-section a {
+    display: block;
+    color: var(--cream) !important;     /* CREAM TEXT */
+    padding: 1.2rem 1.5rem;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+/* HOVER - DARK TEXT ON GOLD */
+.dropdown-section a:hover {
+    background: var(--gold);
+    color: var(--brown) !important;     /* DARK BROWN ON GOLD */
+    font-size: 1.25rem;
+    box-shadow: 0 5px 20px rgba(212,165,116,0.4);
+}
+
+
+
+.dropdown-section {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-section:last-child {
+    border-bottom: none;
+}
+
+.dropdown-section h4 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.dropdown-section a {
+    display: block;
+    color: #666;
+    padding: 0.5rem 0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.dropdown-section a:hover {
+    color: var(--gold);
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 20px;
+    padding: 0.2rem 0.6rem;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    padding: 0.3rem;
+    width: 140px;
+    font-size: 0.9rem;
+}
+
+.search-box i {
+    color: var(--brown);
+    margin-left: 5px;
+}
+.search-box i:hover{
+    color: burlywood;
+    transition: 0.3s;
+
+}
+cart {
+    position: relative;
+}
+
+#cart-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: crimson;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.cart {
+    position: relative;
+    display: inline-block;
+    font-size: 24px;
+    color: white;       /* brown color */
+    transition: transform 0.2s, color 0.2s;
+}
+
+.cart:hover {
+    color: #dfbdad;       /* darker brown on hover */
+    transform: scale(1.2); /* slightly bigger */
+}
+
+/* Optional: add a little bounce effect */
+.cart:active {
+    transform: scale(1.1);
+}
+
+/* Optional: add a badge if you want cart count */
+.cart::after {
+    content: attr(data-count);
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #d2691e;   /* brownish badge */
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+    display: none; /* show only when needed */
+}
+
+
+
+/* HOVER - mouse over */
+.cta-button:hover {
+    background: var(--brown);  /* brown on hover */
+    color: var(--gold);         /* text becomes gold */
+}
+
+/* ACTIVE - while clicking */
+.cta-button:active {
+    background: #8B5E34; /* slightly darker brown when clicked */
+    transform: scale(0.95); /* small click effect */
+}
+
+
+.deals-hero {
+    text-align: center;
+    padding: 200px 10px 30px 20px;
+    background-image: url('https://static.vecteezy.com/system/resources/previews/002/840/558/non_2x/best-deal-banner-template-cheap-shopping-low-price-store-promo-illustration-3d-text-on-futuristic-abstract-background-vector.jpg');
+    background-size: cover;
+    color: #8b5e34;
+}
+
+.deals-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.deals-hero p {
+    font-size: 1.2rem;
+}
+
+/* DEALS LIST */
+.deals-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px 10px;
+}
+
+/* DEAL ITEM */
+.deal-item {
+    position: relative;
+    width: 280px;
+    background: #fff8f0;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.deal-item:hover {
+    transform: translateY(-5px);
+}
+
+.deal-item img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+/* DEAL BADGES */
+.deal-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+.deal-badge.bogo { background: #d9534f; }
+.deal-badge.discount { background: #ff9900; }
+.deal-badge.combo { background: #5cb85c; }
+
+/* COMBO TEXT */
+.combo-text {
+    font-size: 0.85rem;
+    color: #d9534f;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* PRICES */
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    margin-right: 8px;
+}
+
+.discounted-price {
+    font-weight: bold;
+    color: #d9534f;
+    font-size: 1.1rem;
+}
+
+/* FORM */
+.deal-item form {
+    margin-top: 10px;
+}
+
+.deal-item input[type="number"] {
+    width: 50px;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #d8a26a;
+    margin-right: 8px;
+}
+
+.deal-item button {
+    padding: 8px 12px;
+    background: var(--brown);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.deal-item button:hover {
+    background: #b87b3f;
+}
+
+/* MEDIA QUERIES */
+@media screen and (max-width: 768px) {
+    .deals-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .deal-item {
+        width: 90%;
+    }
+}

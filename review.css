@@ -1,0 +1,447 @@
+:root {
+    --gold: #D4A574;
+    --brown: #8B5E34;
+    --cream: #F8F1E9;
+    --accent: #b25151;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:'Times New Roman', Times, serif;
+    color: var(--brown);
+    background: #faf7f3;
+    padding-top: 120px; /* FIX navbar overlap */
+}
+/* NAVBAR */
+.navbar {
+    background: var(--brown);
+    color: white;
+    padding: 0.7rem 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    font-size: 1.3rem;
+    font-style:italic;
+    font-weight: bolder;
+    font-family: 'Times New Roman', Times, serif;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    transition: background0.3s;
+}
+
+.nav-links a:hover {
+    background: var(--gold);
+}
+/* ADD TO YOUR style.css - AFTER .navbar {} */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 90px;
+    width: auto;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: var(--gold);
+    color: var(--brown);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+/* SCROLLABLE DROPDOWN - ADD THIS */
+
+/* PERFECT TEXT COLORS ON DARK BROWN */
+.dropdown-content {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--brown);           /* DARK BROWN BG */
+    min-width: 250px;
+    max-height: 450px;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px rgba(139,94,52,0.5);
+    border-radius: 20px;
+    border: 3px solid var(--gold);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+    transition: all 0.4s ease;
+}
+
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* GOLD SCROLLBAR */
+.dropdown-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+.dropdown-content::-webkit-scrollbar-track {
+    background: rgba(212,165,116,0.2);
+}
+
+.dropdown-content::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+.dropdown-content::-webkit-scrollbar-thumb:hover {
+    background: #fff;
+}
+
+/* HEADERS - WHITE TEXT */
+.dropdown-section h4 {
+    color: #fff !important;             /* WHITE HEADERS */
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+    font-weight: bold;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--gold);
+    text-align: center;
+}
+
+/* CATEGORIES HEADER - GOLD */
+.dropdown-section:last-child h4 {
+    font-size: 1.8rem;
+    color:white !important;      /* GOLD FOR CATEGORIES */
+}
+
+/* LINKS - CREAM TEXT (PERFECT ON DARK BG) */
+.dropdown-section a {
+    display: block;
+    color: var(--cream) !important;     /* CREAM TEXT */
+    padding: 1.2rem 1.5rem;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+/* HOVER - DARK TEXT ON GOLD */
+.dropdown-section a:hover {
+    background: var(--gold);
+    color: var(--brown) !important;     /* DARK BROWN ON GOLD */
+    font-size: 1.25rem;
+    box-shadow: 0 5px 20px rgba(212,165,116,0.4);
+}
+
+
+
+.dropdown-section {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-section:last-child {
+    border-bottom: none;
+}
+
+.dropdown-section h4 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.dropdown-section a {
+    display: block;
+    color: #666;
+    padding: 0.5rem 0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.dropdown-section a:hover {
+    color: var(--gold);
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 20px;
+    padding: 0.2rem 0.6rem;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    padding: 0.3rem;
+    width: 140px;
+    font-size: 0.9rem;
+}
+
+.search-box i {
+    color: var(--brown);
+    margin-left: 5px;
+}
+.search-box i:hover{
+    color: burlywood;
+    transition: 0.3s;
+
+}
+
+
+.cart {
+    position: relative;
+}
+
+#cart-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: crimson;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+
+/* HOVER - mouse over */
+.cta-button:hover {
+    background: var(--brown);  /* brown on hover */
+    color: var(--gold);         /* text becomes gold */
+}
+
+/* ACTIVE - while clicking */
+.cta-button:active {
+    background: #8B5E34; /* slightly darker brown when clicked */
+    transform: scale(0.95); /* small click effect */
+}
+/* ------------------------------
+   Reviews Section
+------------------------------ */
+.reviews-section {
+    padding: 50px 20px 60px; /* top padding increased for fixed navbar */
+    text-align: center;
+    background-image: url('https://plus.unsplash.com/premium_photo-1733342685466-9ee94d4cf23f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGJyb3duJTIwYmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D');
+    background-size: contain;
+}
+
+/* Hero Title & Subtitle */
+.reviews-hero {
+    margin-bottom: 50px;
+}
+
+.reviews-hero h2 {
+    font-size: 40px;
+    color: #ece5e1;
+    margin-bottom: 10px;
+}
+
+.reviews-hero p {
+    font-size: 18px;
+    color: #f8f2f2;
+}
+
+/* ------------------------------
+   Reviews Grid
+------------------------------ */
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    justify-items: center;
+    margin-bottom: 50px;
+}
+
+.review-card {
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 25px 20px;
+    width: 100%;
+    max-width: 300px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Reviewer Photo */
+.reviewer-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #f2b01e;
+}
+
+/* Reviewer Name */
+.review-card h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+/* Star Ratings */
+.stars {
+    color: #f2b01e;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Review Text */
+.review-card p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* ------------------------------
+   Add Review Form
+------------------------------ */
+.add-review {
+    max-width: 650px;
+    margin: 0 auto 60px;
+    text-align: left;
+    background-color: #fff;
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.add-review h3 {
+    color: #8d512a;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Form Inputs & Textarea */
+.add-review form input,
+.add-review form select,
+.add-review form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: border 0.3s;
+}
+
+.add-review form input:focus,
+.add-review form select:focus,
+.add-review form textarea:focus {
+    border-color: #8d512a;
+    outline: none;
+}
+
+/* Submit Button */
+.add-review form button {
+    background-color: #8d512a;
+    color: #fff;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-review form button:hover {
+    background-color: #6b3d1a;
+}
+
+/* ------------------------------
+   Fix for anchor links and fixed navbar
+------------------------------ */
+:target::before {
+    content: "";
+    display: block;
+    height: 100px; /* adjust to navbar height */
+    margin-top: -100px;
+    visibility: hidden;
+}
+
+/* ------------------------------
+   Media Queries
+------------------------------ */
+@media (max-width: 992px) {
+    .reviews-hero h2 {
+        font-size: 32px;
+    }
+    .reviews-hero p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .reviews-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .reviews-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .add-review h3 {
+        font-size: 24px;
+    }
+}
